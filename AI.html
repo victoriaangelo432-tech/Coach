@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#0b0d10">
+<title>Best Version of Me</title><meta name="claude:search" content="A personal growth tracker with habits, goals, income and expenses, a daily journal and a percentage score. Includes three chat coaches that can talk out loud. Dark dashboard with green accents, in English and Taglish.">
+<style>
+:root{--bg:#0b0d10;--panel:#13171d;--panel2:#191f27;--line:#252d37;--text:#f4f6f8;--muted:#929ba7;--green:#a3e635;--green2:#c5f477;--red:#fb7185;--radius:18px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;gap:30px;background:#0e1115}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.mark{width:36px;height:36px;border-radius:12px;background:var(--green);color:#111;display:grid;place-items:center;font-weight:900;font-size:19px}.brand strong{display:block;letter-spacing:.12em;font-size:11px}.brand span{font-size:10px;color:var(--muted);letter-spacing:.16em}.navlabel{color:#65707d;font-size:10px;letter-spacing:.16em;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#9ca5b1;text-align:left;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:12px}.nav button.active,.nav button:hover{background:#1b222a;color:var(--green)}.nav .ico{width:19px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}.side-bottom small{color:var(--muted)}.main{min-width:0;padding:28px clamp(18px,4vw,52px) 60px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:14px}.eyebrow{color:var(--green);font-size:10px;letter-spacing:.2em;font-weight:800}.top h1{font-size:clamp(23px,3vw,32px);margin:4px 0 0;letter-spacing:-.04em}.topright{display:flex;align-items:center;gap:12px}.date{color:var(--muted);font-size:12px}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#26313a;color:var(--green);font-weight:800}.view{display:none}.view.active{display:block}.welcome{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:0 0 22px}.welcome h2{font-size:23px;margin:4px 0}.welcome p{margin:0;color:var(--muted)}.btn{border:1px solid var(--line);border-radius:11px;padding:10px 14px;color:var(--text);background:var(--panel2)}.btn.primary{background:var(--green);border-color:var(--green);color:#111;font-weight:800}.btn:hover{filter:brightness(1.08)}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{color:var(--green);font-size:17px}.stat-value{font-size:29px;font-weight:750;letter-spacing:-.05em;margin:12px 0 1px}.stat-foot{font-size:11px;color:var(--muted)}.good{color:var(--green)}.two{grid-template-columns:1.35fr 1fr}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}.section-head h3{margin:0;font-size:15px}.muted{color:var(--muted)}.progress{height:7px;border-radius:99px;background:#29313a;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .2s}.life-score{display:flex;align-items:center;gap:22px}.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) var(--p),#29313a 0);position:relative;flex:none}.ring:before{content:"";position:absolute;inset:8px;background:var(--panel);border-radius:50%}.ring b{position:relative;font-size:25px}.score-copy h3{margin:0 0 4px}.score-copy p{margin:0;color:var(--muted);font-size:12px}.habit-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.habit-row:last-child{border:0}.check{appearance:none;width:20px;height:20px;border:1px solid #47515d;border-radius:7px;background:#11161c;flex:none;cursor:pointer}.check:checked{background:var(--green);border-color:var(--green)}.check:checked:after{content:'✓';display:block;color:#111;text-align:center;font-weight:900;line-height:18px}.habit-name{flex:1}.habit-name.done{text-decoration:line-through;color:#68727e}.tag{font-size:10px;color:var(--green);background:#25311c;padding:4px 8px;border-radius:99px}.goal{padding:13px 0;border-bottom:1px solid var(--line)}.goal:last-child{border:0}.goalline{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}.goalline strong{font-size:13px}.goalline small{color:var(--muted)}.quote{font-size:19px;line-height:1.45;letter-spacing:-.02em}.quote span{color:var(--green)}.page-title{margin-bottom:22px}.page-title h2{font-size:25px;margin:4px 0}.page-title p{margin:0;color:var(--muted)}.formrow{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.field{background:#0e1217;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 12px;min-width:0;outline:none}.field:focus{border-color:#86b936}.field.grow{flex:1}.list-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.list-item:last-child{border:0}.delete{background:none;border:0;color:#7d8792;font-size:17px}.delete:hover{color:var(--red)}.journal{width:100%;min-height:130px;resize:vertical}.chatbox{height:330px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:5px 0 15px}.bubble{max-width:85%;padding:12px 14px;border-radius:14px;background:var(--panel2);color:#dce1e6}.bubble.me{align-self:flex-end;background:#28351c;color:#e7f5d5}.bubble small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.empty{color:var(--muted);text-align:center;padding:30px 10px}.finance-grid{grid-template-columns:repeat(3,1fr)}.mobile-menu{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:5;left:-270px;top:0;bottom:0;width:250px;transition:left .2s;box-shadow:20px 0 50px #0008}.sidebar.open{left:0}.mobile-menu{display:inline-flex}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.main{padding-top:18px}}@media(max-width:520px){.top{margin-bottom:22px}.date{display:none}.welcome{align-items:start;flex-direction:column}.stats{gap:9px}.card{padding:15px}.stat-value{font-size:25px}.life-score{gap:14px}.ring{width:94px;height:94px}.finance-grid{grid-template-columns:1fr}.formrow>*{width:100%}.formrow .btn{width:auto}.topright{gap:8px}}
+.btn.small{padding:5px 8px;font-size:10px}.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center}.col{height:100px;background:#29313a;border-radius:8px;display:flex;align-items:flex-end;overflow:hidden;margin:4px 0}.col span{display:block;width:100%;background:var(--green)}.toggles{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0;color:var(--muted);font-size:12px}[hidden]{display:none!important}.bubble span{white-space:pre-wrap}.finance-grid{grid-template-columns:repeat(4,1fr)}@media(max-width:900px){.finance-grid{grid-template-columns:repeat(2,1fr)}}
+.avatar-stage{display:flex;flex-direction:column;align-items:center;margin:6px 0 10px}.face{width:170px;height:170px}.face .f{display:none}.face #skin{fill:#c98e63;transition:fill .3s}.face[data-mood=galit] #skin{fill:#d9573f}.face[data-mood=galit]{animation:shake .25s linear 8}.face[data-mood=galit] .galit,.face[data-mood=masaya] .masaya,.face[data-mood=kalmado] .kalmado,.face[data-mood=isip] .isip{display:inline}.face.talk #mouthOpen{display:inline;animation:talk .22s ease-in-out infinite alternate;transform-origin:100px 142px}.face.talk .mouth{display:none}#moodLabel{font-weight:800;color:var(--green)}@keyframes shake{25%{transform:translateX(-5px) rotate(-2deg)}75%{transform:translateX(5px) rotate(2deg)}}@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1.15)}}
+.face .hair-f{display:none}.face[data-gender=female] .hair-f{display:inline}.lens{font-style:normal;margin-left:8px;padding:1px 7px;border-radius:99px;background:#25311c;color:var(--green)}.bubble.typing span:after{content:"Coach is typing...";color:var(--muted);animation:blink 1s infinite}.bubble.streaming span:after{content:"▌";color:var(--green);animation:blink .8s steps(2) infinite}@keyframes blink{50%{opacity:.25}}
+.live-box{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:var(--panel2)}.live-controls{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}.live-state{display:block;width:fit-content;margin:0 auto 10px;padding:4px 14px;border-radius:99px;background:#29313a;font-weight:800;font-size:12px}.live-state[data-s=listening]{background:#25311c;color:var(--green)}.live-state[data-s=thinking],.live-state[data-s=connecting]{background:#33301c;color:#facc15}.live-state[data-s=speaking]{background:#1c2b3a;color:#7dd3fc}.live-state[data-s=interrupted]{background:#3a1c22;color:var(--red)}#holdBtn{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding:14px 20px}#holdBtn.holding{background:var(--green);color:#111}.live-error{border:1px solid var(--red);border-radius:12px;padding:10px 12px;margin:10px 0;text-align:center}.live-error p{margin:0 0 8px}.meter{height:4px;margin:10px 0;background:#29313a;border-radius:99px;overflow:hidden}.meter span{display:block;height:100%;width:0;background:var(--green)}.face{border-radius:50%;transition:box-shadow .2s}.face[data-live=listening]{box-shadow:0 0 0 4px #a3e63566}.face[data-live=thinking],.face[data-live=connecting]{box-shadow:0 0 0 4px #facc1566}.face[data-live=speaking]{box-shadow:0 0 0 4px #7dd3fc88}.face[data-live=interrupted]{box-shadow:0 0 0 4px #fb7185aa}.face[data-live=speaking] #mouthOpen{animation:none}
+/* ---------- phone: 44px na tap targets, 100dvh, safe area ---------- */
+.app{min-height:100dvh}.chatbox{height:min(330px,45vh);height:min(330px,45dvh);min-height:200px}
+@media(max-width:900px){.sidebar{bottom:auto;height:100vh;height:100dvh;overflow-y:auto;padding-bottom:calc(26px + env(safe-area-inset-bottom))}.main{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+body.live-on .main{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+body.live-on #callRow{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--panel);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+body.live-on.typing #callRow{position:static;border:0;padding:0}}
+@media(pointer:coarse),(max-width:900px){.btn,.nav button,select.field,input.field,summary{min-height:44px}input.field,textarea.field,select.field{font-size:16px}summary{padding:10px 0}.btn{touch-action:manipulation}.btn.small{font-size:13px;min-width:44px;padding:8px 12px}.delete{min-width:44px;min-height:44px}
+#coach label{display:inline-flex;align-items:center;gap:8px;min-height:44px}#coach input[type=checkbox],#coach input[type=radio]{width:24px;height:24px;flex:none;accent-color:var(--green)}#coach label.pick{justify-content:center;border:1px solid var(--line);border-radius:11px;padding:8px 16px}#rate{height:44px;width:170px}#coach input[type=file]{min-height:44px}
+.check{width:44px;height:44px;margin:-6px;border:10px solid transparent;border-radius:17px;background-clip:padding-box;box-shadow:inset 0 0 0 1px #47515d}.check:checked{border-color:transparent}}
+</style></head>
+<body><div class="app">
+<aside class="sidebar" id="sidebar"><div class="brand"><div class="mark">B</div><div><strong>BEST VERSION</strong><span>OF ME</span></div></div><div><div class="navlabel">MENU</div><nav class="nav">
+<button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button><button data-page="score"><span class="ico">%</span>Score Ko</button><button data-page="habits"><span class="ico">✓</span>Habits</button><button data-page="goals"><span class="ico">◎</span>Goals & Vision</button><button data-page="finance"><span class="ico">₱</span>Kita at Gastos</button><button data-page="journal"><span class="ico">▤</span>Daily Journal</button><button data-page="coach"><span class="ico">✳</span>Coach</button></nav></div><div class="side-bottom"><div class="eyebrow">PAALALA ARAW-ARAW</div><p style="margin:9px 0 7px">Maliit na hakbang. <span class="good">Araw-araw.</span></p><small>Buuin mo ang buhay na gusto mo.</small></div></aside>
+<main class="main"><header class="top"><div style="display:flex;align-items:center;gap:12px"><button class="btn mobile-menu" id="menu">☰</button><div><div class="eyebrow">PARA SA PAG-ANGAT MO</div><h1 id="pageHeading">Dashboard</h1></div></div><div class="topright"><span class="date" id="today"></span><div class="avatar">ME</div></div></header>
+<section class="view active" id="dashboard"><div class="welcome"><div><div class="eyebrow">TULOY LANG</div><h2 id="greeting">Good afternoon.</h2><p>Ang gagawin mo ngayon ang bubuo sa bukas mo.</p></div><button class="btn primary" onclick="go('habits')">＋ Magdagdag ng habit</button></div>
+<div class="grid stats"><div class="card"><div class="stat-top">Consistency ngayon <span class="stat-icon">↗</span></div><div class="stat-value" id="consistency">0%</div><div class="stat-foot">Habits na natapos ngayon</div></div><div class="card"><div class="stat-top">Mga habit <span class="stat-icon">◷</span></div><div class="stat-value" id="habitCount">0</div><div class="stat-foot">Binubuo mong habits</div></div><div class="card"><div class="stat-top">Mga goal <span class="stat-icon">◎</span></div><div class="stat-value" id="goalCount">0</div><div class="stat-foot">Pinagtatrabahuhan mo</div></div><div class="card"><div class="stat-top">Ipon ngayong buwan <span class="stat-icon">₱</span></div><div class="stat-value" id="savedStat">₱0</div><div class="stat-foot">Base sa ni-record mo</div></div></div>
+<div class="grid two"><div class="card"><div class="section-head"><h3>Gagawin mo ngayon</h3><button class="btn" onclick="go('habits')">Tingnan lahat →</button></div><div id="dashHabits"></div></div><div class="card"><div class="section-head"><h3>Score mo ngayon</h3><span class="tag">TODAY</span></div><div class="life-score"><div class="ring" id="lifeRing" style="--p:0%"><b id="lifeScore">0%</b></div><div class="score-copy"><h3 id="verdict"></h3><p>70% habits, 15% journal, 15% pag-record ng pera.</p><button class="btn small" onclick="go('score')">Detalye →</button></div></div><div style="margin-top:20px"><div class="section-head"><span class="muted">7-day habit average</span><span class="muted" id="weekPct">0%</span></div><div class="progress"><span id="weekBar" style="width:0%"></span></div></div></div></div>
+<div class="grid two" style="margin-top:15px"><div class="card"><div class="section-head"><h3>Mga goal mo</h3><button class="btn" onclick="go('goals')">Tingnan →</button></div><div id="dashGoals"></div></div><div class="card"><div class="eyebrow">A THOUGHT TO CARRY</div><p class="quote">“You do not rise to the level of your goals. You fall to the level of your <span>systems.</span>”</p><div class="muted" style="font-size:11px">Build a routine that supports the person you're becoming.</div></div></div></section>
+<section class="view" id="score"><div class="page-title"><div class="eyebrow">OKAY BA ANG GINAWA KO?</div><h2>Score ko.</h2><p>Totoong numero galing sa ni-record mo.</p></div><div class="grid two"><div class="card"><div class="life-score"><div class="ring" id="scoreRing" style="--p:0%"><b id="scoreBig">0%</b></div><div class="score-copy"><h3 id="scoreVerdict"></h3></div></div><div id="scoreParts"></div></div><div class="card"><div class="section-head"><h3>Nagawa ko ba lahat?</h3></div><div id="missing"></div></div></div><div class="card" style="margin-top:15px"><div class="section-head"><h3>Habits: huling 7 araw</h3></div><div class="bars" id="bars"></div></div></section>
+<section class="view" id="habits"><div class="page-title"><div class="eyebrow">TULOY-TULOY ANG LABAN</div><h2>Buuin ang araw-araw mong gawain.</h2><p>Pumili ng maliliit na kayang ulit-ulitin.</p></div><div class="card"><div class="section-head"><h3>Habits ngayon</h3><span class="tag" id="habitProgress">0 / 0 DONE</span></div><div id="habitList"></div><div class="formrow"><input class="field grow" id="newHabit" placeholder="Add a habit (e.g. Read 20 minutes)" maxlength="70"><select class="field" id="habitCategory"><option>Discipline</option><option>Fitness</option><option>Mindset</option><option>Career</option><option>Relationships</option><option>Finance</option></select><button class="btn primary" id="addHabit">Idagdag</button></div></div></section>
+<section class="view" id="goals"><div class="page-title"><div class="eyebrow">DIREKSYON AT PANGARAP</div><h2>Gawing aksyon ang pangarap.</h2><p>Hatiin ang malaking pangarap sa kayang galawin ngayon.</p></div><div class="card"><div class="section-head"><h3>Mga goal mo</h3><span class="muted" id="goalTotal">0 goals</span></div><div id="goalList"></div><div class="formrow"><input class="field grow" id="newGoal" placeholder="Ano ang gusto mong maabot?" maxlength="90"><input class="field" id="goalDate" type="date"><button class="btn primary" id="addGoal">Gumawa ng goal</button></div></div></section>
+<section class="view" id="finance"><div class="page-title"><div class="eyebrow">KNOW YOUR NUMBERS · THIS MONTH</div><h2>Kita at gastos.</h2><p>I-record lahat. Ihiwalay ang personal sa negosyo.</p></div><div class="grid finance-grid" style="margin-bottom:15px"><div class="card"><div class="muted">Kita</div><div class="stat-value good" id="incomeTotal">₱0</div></div><div class="card"><div class="muted">Gastos + utang</div><div class="stat-value" id="expenseTotal">₱0</div></div><div class="card"><div class="muted">Ipon</div><div class="stat-value" id="savingTotal">₱0</div></div><div class="card"><div class="muted">Natitira</div><div class="stat-value" id="netTotal">₱0</div></div></div><div class="card"><h3 style="margin:0">Mag-add ng transaction</h3><div class="formrow"><select class="field" id="moneyType"><option value="income">Kita</option><option value="expense" selected>Gastos</option><option value="saving">Ipon</option><option value="debt">Bayad utang</option></select><select class="field" id="moneyWallet"><option>Personal</option><option>Talk Live</option><option>ISBL</option></select><input class="field grow" id="moneyNote" placeholder="Para saan?"><input class="field" id="moneyAmount" type="number" min="1" inputmode="decimal" placeholder="Amount ₱"><button class="btn primary" id="addMoney">Save</button></div><div class="formrow"><button class="btn" id="noSpend">Walang gastos o kita ngayon</button><span class="muted" id="moneyStatus" style="align-self:center"></span></div></div><div class="grid two" style="margin-top:15px"><div class="card"><div class="section-head"><h3>Saan napunta</h3></div><div id="breakdown"></div></div><div class="card"><div class="section-head"><h3>Huling transactions</h3></div><div id="moneyList"></div></div></div><div class="card" style="margin-top:15px"><h3 style="margin-top:0">Backup ng data</h3><p class="muted">Sa browser lang na ito naka-save ang data. Mag-backup linggo-linggo.</p><textarea class="field journal" id="backupText" style="min-height:70px" placeholder="Dito lalabas ang backup, o i-paste dito para i-restore"></textarea><div class="formrow"><button class="btn primary" id="backupBtn">Copy backup</button><button class="btn" id="restoreBtn">Restore</button><span class="muted" id="backupStatus" style="align-self:center"></span></div></div></section>
+<section class="view" id="journal"><div class="page-title"><div class="eyebrow">PAUSE. NOTICE. LEARN.</div><h2>Daily journal.</h2><p>Maglaan ng oras para pag-isipan ang araw mo.</p></div><div class="card"><div class="eyebrow" id="journalDate"></div><h3>Kumusta ang araw mo?</h3><textarea class="field journal" id="journalText" placeholder="Ano ang maganda? Ano ang mahirap? Ano ang natutunan mo? Ano ang babaguhin mo bukas?"></textarea><div class="formrow"><button class="btn primary" id="saveJournal">I-save</button><span class="muted" id="journalStatus" style="align-self:center"></span></div><div class="section-head"><h3>Mga dating reflection</h3></div><div id="journalHistory"></div></div></section>
+<section class="view" id="coach"><div class="page-title"><div class="eyebrow">YOUR ACCOUNTABILITY PARTNER</div><h2>Coach mo.</h2><p>Disiplina, pera o diskarte: magsalita o mag-type lang.</p></div><div class="card"><div class="formrow" style="margin-top:0;align-items:center"><button class="btn primary" type="button">💬 Coach</button><label class="pick"><input type="radio" name="gender" id="g-male"> Lalaki</label><label class="pick"><input type="radio" name="gender" id="g-female"> Babae</label></div><div class="muted" style="font-size:11px" id="coachMode"></div><div class="avatar-stage"><svg class="face" id="face" data-mood="idle" viewBox="0 0 200 200" role="img" aria-label="Coach avatar"><path class="hair-f" d="M38 70C14 120 20 165 48 178L60 100zM162 70c24 50 18 95-10 108L140 100z" fill="#20140f"/><path d="M30 200c5-35 35-42 70-42s65 7 70 42z" fill="#a3e635"/><circle id="skin" cx="100" cy="100" r="66"/><path d="M36 74C38 20 162 20 164 74z" fill="#252d37"/><path d="M34 70h132v10H34z" fill="#a3e635"/><g class="idle-brow" stroke="#20140f" stroke-width="7" stroke-linecap="round" fill="none"><path id="browL" d="M62 92h24"/><path id="browR" d="M114 92h24"/></g><circle cx="75" cy="108" r="7" fill="#20140f"/><circle cx="125" cy="108" r="7" fill="#20140f"/><path class="mouth" id="mouth" d="M80 142h40" stroke="#20140f" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse id="mouthOpen" class="f" cx="100" cy="142" rx="22" ry="17" fill="#3a1010"/><g class="hair-f" fill="none" stroke="#e7c14f" stroke-width="5"><circle cx="34" cy="124" r="6"/><circle cx="166" cy="124" r="6"/></g><g class="f galit" stroke="#fb7185" stroke-width="6" fill="none" stroke-linecap="round"><path d="M168 36l14-12M176 56l18-3M32 36L18 24M24 56L6 53"/></g><g class="f masaya" fill="#c5f477" font-size="30"><text x="4" y="60">★</text><text x="168" y="60">★</text></g><g class="f isip" fill="#f4f6f8" font-size="34"><text x="162" y="50">?</text></g></svg><span id="faceFallback" hidden style="font-size:90px">👨‍🏫</span><div id="moodLabel">Handa na</div></div><div class="live-box" id="liveBox"><span class="live-state" id="liveState" data-s="off" role="status">Naka-off ang Live</span><div class="live-controls" id="callRow"><button class="btn primary" type="button" id="liveStart">🎙️ Simulan ang Live Call</button><button class="btn" type="button" id="liveMute" hidden>🔇 Mute</button><button class="btn" type="button" id="holdBtn" hidden>✋ Pindutin nang matagal para sumingit</button></div><div class="live-controls" style="margin-top:10px"><label>Sensitivity ng pagsingit <select class="field" id="bargeLevel" style="padding:4px 8px"><option value="low">Mababa (pinakamahigpit)</option><option value="balanced">Katamtaman</option><option value="high">Mataas (tahimik na kuwarto)</option></select></label><label><input type="checkbox" id="holdMode"> Huwag sumingit kusa (hold para sumingit)</label></div><details style="margin-top:8px;font-size:11px"><summary>🔧 Debug ng pagsingit</summary><div class="muted" id="dbgNow">Simulan ang Live para makita ang values.</div><pre id="dbgLog" style="max-height:160px;overflow:auto;white-space:pre-wrap"></pre><button class="btn small" type="button" id="dbgCopy">Copy log</button></details><div id="liveError" class="live-error" role="alert" hidden><p id="liveErrorText"></p><button class="btn primary" type="button" id="liveRetry">↻ Retry</button> <button class="btn" type="button" id="copyLink" hidden>Copy link</button></div><div class="meter" aria-hidden="true"><span id="micLevel"></span></div><div class="live-controls"><label>Bilis <input type="range" id="rate" min="1" max="1.35" step="0.05" value="1.1" style="vertical-align:middle"> <b id="rateVal">1.10x</b></label><label><input type="checkbox" id="brisk" checked> Maikli at diretso</label><label><input type="checkbox" id="headphones"> Naka-earphones ako</label><label><input type="checkbox" id="liveAuto"> Auto-start pagbukas ng Coach (desktop)</label></div><div class="muted" style="font-size:11px;text-align:center;margin-top:8px" id="liveNote">Isang tap lang para magsimula, tapos usap na. Sumingit ka kahit kailan. Habang naka-Live, ipinapadala ang audio mo kay Google Gemini.</div></div><details id="keyBox" style="margin:10px 0" open><summary><strong>🔑 I-on ang AI sa kopyang ito</strong></summary><p class="muted">Gumawa ng libreng Gemini API key sa Google AI Studio (aistudio.google.com), tapos i-paste dito. Sa browser na ito lang ito naka-save. Huwag ibigay o i-screenshot kahit kanino. Sa free tier, maaaring gamitin ng Google ang ipinapadala mo para pagandahin ang produkto nila.</p><div class="formrow"><input class="field grow" type="password" id="gkey" placeholder="I-paste ang API key" autocomplete="off"><button class="btn primary" id="saveKey">I-save</button><button class="btn" id="dropKey">Burahin</button></div><p class="muted">O gamitin ang <a href="https://claude.ai/artifact/2XrGEe9f1mTVkT5nTfxky6" target="_blank" rel="noopener" style="color:var(--green)">online version</a> (Claude ang sasagot, walang key na kailangan).</p></details><div class="toggles"><label><input type="checkbox" id="voiceOn" checked> Magsalita ang coach</label><label id="handsFreeWrap"><input type="checkbox" id="handsFree"> Tuloy-tuloy na usapan</label><label><input type="checkbox" id="angryOn" checked> 😡 Galit mode</label><label><input type="checkbox" id="muraOn" checked> 🤬 May mura</label><label><input type="checkbox" id="robotOn" checked> Robot voice kapag walang recording</label><label>Boses: <select class="field" id="aiVoice" style="padding:4px 8px"></select></label><button class="btn small" id="testVoice">🔊 Test boses</button></div><div class="muted" style="font-size:11px" id="voiceInfo"></div><div class="chatbox" id="chat"></div><div class="formrow" style="margin-bottom:0"><input class="field grow" id="chatInput" placeholder="Hal. score ko / gastos 150 pamasahe"><button class="btn" id="micBtn">🎤 Magsalita</button><button class="btn primary" id="sendChat">Send</button></div><p class="muted" id="micStatus" style="font-size:12px"></p><details style="margin:12px 0"><summary><strong>🎙️ Totoong boses ng coach</strong></summary><p class="muted">I-record sa phone (ikaw o tropa mong malakas ang boses), tapos i-upload dito. Sa browser na ito lang naka-save at hindi kasama sa backup.</p><div id="clipList"></div><small class="muted" id="clipStatus"></small></details><details style="margin:12px 0"><summary><strong>📚 Turuan si Coach</strong></summary><p class="muted">Isulat ang dapat niyang alam tungkol sa iyo: goals, schedule, negosyo, utang, kahinaan.</p><textarea class="field journal" id="lessons" placeholder="Goal ko ngayong buwan: ...
+Schedule ko: ...
+Palusot ko palagi: ..."></textarea><div class="formrow"><button class="btn primary" id="saveLessons">I-save ang turo</button><span class="muted" id="lessonStatus"></span></div></details><div id="aiNote" hidden class="muted" style="font-size:11px">Sa AI mode, ipinapadala sa AI (Claude o Gemini) ang chat mo, habits, goals at pera para makasagot, at may limit ang paggamit.<br><label><input type="checkbox" id="shareJournal"> Isama rin ang journal ngayong araw</label></div></div></section>
+</main></div>
+<script id="audioCores">
+/* Best Version of Me - audio cores ng Live Call.
+   Iisang code, dalawang paraan ng pag-load:
+   1) audioWorklet.addModule('audio-worklet-processor.js')  (audio thread)
+   2) <script src="audio-worklet-processor.js">             (fallback: ScriptProcessorNode) */
+class CaptureCore{ /* anumang sample rate -> 16 kHz Int16, 512 samples bawat piraso */
+  constructor(rate,emit){this.step=rate/16000;this.emit=emit;this.pos=0;this.sum=0;this.n=0;this.buf=new Int16Array(512);this.len=0;this.sq=0}
+  push(x){for(let i=0;i<x.length;i++){this.sum+=x[i];this.n++;this.pos++;
+    if(this.pos>=this.step){this.pos-=this.step;const v=Math.max(-1,Math.min(1,this.sum/this.n));this.sum=0;this.n=0;this.sq+=v*v;this.buf[this.len++]=v*32767;
+      if(this.len===512){const pcm=this.buf.slice().buffer;this.emit({pcm,rms:Math.sqrt(this.sq/512)});this.len=0;this.sq=0}}}}
+}
+class PlayerCore{ /* audio queue: 24 kHz mula Gemini -> rate ng device, bilis na hindi nagbabago ang tono (WSOLA) */
+  constructor(rate,report){this.sr=rate;this.send=report;this.fr=Math.round(rate*.015)*2;this.hop=this.fr/2;this.seek=Math.round(rate*.0075);
+    this.win=Float32Array.from({length:this.fr},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/this.fr));this.rate=1;this.reset()}
+  reset(){this.q=new Float32Array(0);this.out=new Float32Array(0);this.tail=new Float32Array(this.hop);this.ref=null;this.next=0;this.at=0;this.wait=0;this.ended=false;this.on=false;this.tick=0;this.last=0;this.frac=0}
+  join(a,b){const c=new Float32Array(a.length+b.length);c.set(a);c.set(b,a.length);return c}
+  report(on,level){this.on=on;this.send({on,level})}
+  resample(x){const step=24000/this.sr,y=[];let p=this.frac;
+    while(p<x.length){const i=Math.floor(p),a=i===0?this.last:x[i-1],b=x[i];y.push(a+(b-a)*(p-i));p+=step}
+    this.frac=p-x.length;if(x.length)this.last=x[x.length-1];return Float32Array.from(y)}
+  message(m){if(m.type==='push'){this.q=this.join(this.q,this.resample(m.data));this.wait=0;this.ended=false}
+    else if(m.type==='clear'){this.reset();this.report(false,0)}else if(m.type==='rate')this.rate=m.rate;else if(m.type==='end')this.ended=true}
+  stretch(){const {fr,hop,seek,win}=this,p=Math.round(this.at);if(p+seek+fr>this.q.length)return false;
+    let best=p;if(this.ref){let top=-1e9;for(let o=Math.max(0,p-seek);o<=p+seek;o+=2){let s=0;for(let i=0;i<hop;i+=4)s+=this.q[o+i]*this.ref[i];if(s>top){top=s;best=o}}}
+    const y=new Float32Array(hop);for(let i=0;i<hop;i++){y[i]=this.tail[i]+this.q[best+i]*(this.ref?win[i]:1);this.tail[i]=this.q[best+hop+i]*win[hop+i]}
+    this.ref=this.q.slice(best+hop,best+fr);this.next=best+hop;this.out=this.join(this.out,y);this.at+=hop*this.rate;
+    const drop=Math.max(0,Math.floor(this.at)-seek*2);if(drop){this.q=this.q.slice(drop);this.at-=drop;this.next-=drop}return true}
+  drain(){const r=this.q.slice(this.ref?this.next:0);this.out=this.join(this.out,r);this.q=new Float32Array(0);this.at=0;this.ref=null;this.tail.fill(0)}
+  fill(o){this.wait+=o.length;
+    if(this.rate<=1.001){if(this.ref)this.drain();if(this.q.length){this.out=this.join(this.out,this.q);this.q=new Float32Array(0)}}
+    else{while(this.out.length<o.length&&this.stretch());if(this.out.length<o.length&&this.q.length&&(this.ended||this.wait>this.sr*.2))this.drain()}
+    const n=Math.min(o.length,this.out.length);o.fill(0);o.set(this.out.subarray(0,n));this.out=this.out.slice(n);
+    let s=0;for(let i=0;i<n;i++)s+=o[i]*o[i];
+    if(n){if(!this.on||++this.tick*o.length>this.sr*.09){this.tick=0;this.report(true,Math.sqrt(s/n))}}else if(this.on&&!this.q.length)this.report(false,0)}
+}
+if(typeof registerProcessor==='function'){
+  registerProcessor('capture',class extends AudioWorkletProcessor{
+    constructor(){super();this.core=new CaptureCore(sampleRate,m=>this.port.postMessage(m,[m.pcm]))}
+    process(inputs){const x=inputs[0][0];if(x)this.core.push(x);return true}});
+  registerProcessor('player',class extends AudioWorkletProcessor{
+    constructor(){super();this.core=new PlayerCore(sampleRate,m=>this.port.postMessage(m));this.port.onmessage=e=>this.core.message(e.data)}
+    process(_,outputs){this.core.fill(outputs[0][0]);return true}});
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const dkey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayKey=()=>dkey();
+const dateLabel=new Intl.DateTimeFormat('en-PH',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date());
+const starter={habits:[{id:1,name:'Mag-ehersisyo ng 30 minuto',cat:'Fitness'},{id:2,name:'Mag-aral ng 30 minuto',cat:'Career'},{id:3,name:'Tapusin ang pinakaimportanteng gawain',cat:'Discipline'},{id:4,name:'Mag-reflect bago matulog',cat:'Mindset'}],goals:[{id:1,name:'Bumuo ng tuloy-tuloy na routine',date:'',progress:0}],money:[],journals:{},checks:{}};
+function clean(d){const o={...starter,...(d||{})};for(const k of ['habits','goals','money'])if(!Array.isArray(o[k]))o[k]=[];o.journals=o.journals||{};o.checks=o.checks||{};return o}
+let data;try{data=clean(JSON.parse(localStorage.getItem('bvme_data')))}catch(e){data=clean()}
+function persist(){try{localStorage.setItem('bvme_data',JSON.stringify(data))}catch(e){}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function peso(n){const v=Number(n||0);return (v<0?'-₱':'₱')+Math.abs(v).toLocaleString('en-PH',{maximumFractionDigits:2})}
+const doneOn=(h,k)=>!!(data.checks[k]||{})[h.id];const doneToday=h=>doneOn(h,todayKey());
+const titles={dashboard:'Dashboard',score:'Score Ko',habits:'Habits',goals:'Goals & Vision',finance:'Kita at Gastos',journal:'Daily Journal',coach:'Coach'};
+function go(page){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageHeading').textContent=titles[page];$('sidebar').classList.remove('open');render();window.scrollTo(0,0);if(typeof Live!=='undefined')Live.onPage(page)}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));$('menu').onclick=()=>$('sidebar').classList.toggle('open');
+
+/* ---------- computations ---------- */
+function monthMoney(){const m=todayKey().slice(0,7),r=data.money.filter(x=>String(x.date).startsWith(m));const s=t=>r.filter(x=>x.type===t).reduce((a,x)=>a+Number(x.amount),0);const inc=s('income'),exp=s('expense'),sav=s('saving'),debt=s('debt');return{rows:r,inc,exp,sav,debt,left:inc-exp-sav-debt}}
+/* 100% kapag gastos+utang <= 70% ng kita; 0% kapag 120% pataas */
+function moneyScore(){const m=monthMoney();if(!m.inc)return null;const r=(m.exp+m.debt)/m.inc;return Math.round(Math.max(0,Math.min(1,(1.2-r)/0.5))*100)}
+function habitPct(k=todayKey()){const h=data.habits;return h.length?Math.round(h.filter(x=>doneOn(x,k)).length/h.length*100):0}
+function dayScore(){const h=habitPct(),j=!!(data.journals[todayKey()]||'').trim(),m=data.money.some(x=>x.date===todayKey())||data.noSpend===todayKey();return{total:Math.round(h*.7+(j?15:0)+(m?15:0)),h,j,m}}
+function goalPct(){const g=data.goals;return g.length?Math.round(g.reduce((a,x)=>a+(x.progress||0),0)/g.length):0}
+function verdict(p){return p>=80?'Okay na okay. Panatilihin mo.':p>=50?'Pwede pa. May kulang pa ngayong araw.':'Kulang pa. Pumili ng isang gagawin ngayon.'}
+function missing(){const s=dayScore(),out=data.habits.filter(h=>!doneToday(h)).map(h=>h.name);if(!s.m)out.push('I-record ang kita o gastos ngayon');if(!s.j)out.push('Sumulat sa journal');return out}
+function week(){return [...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return{label:d.toLocaleDateString('en-PH',{weekday:'short'}),pct:habitPct(dkey(d))}})}
+
+/* ---------- render ---------- */
+function toggle(id,on){const k=todayKey();data.checks[k]=data.checks[k]||{};data.checks[k][id]=on;persist();render()}
+function renderHabits(){const hs=data.habits;$('habitProgress').textContent=`${hs.filter(doneToday).length} / ${hs.length} DONE`;
+const row=(h,full)=>`<div class="habit-row"><input class="check" type="checkbox" data-check="${esc(h.id)}" ${doneToday(h)?'checked':''}><div class="habit-name ${doneToday(h)?'done':''}">${esc(h.name)}${full?`<div class="muted" style="font-size:10px">${esc(h.cat)}</div>`:''}</div>${full?`<button class="delete" data-del-habit="${esc(h.id)}" aria-label="Delete habit">×</button>`:`<span class="tag">${esc(h.cat)}</span>`}</div>`;
+$('habitList').innerHTML=hs.map(h=>row(h,true)).join('')||'<div class="empty">Wala pang habit. Magdagdag ng isang maliit na gawain.</div>';
+$('dashHabits').innerHTML=hs.slice(0,5).map(h=>row(h,false)).join('')||'<div class="empty">Add your first habit.</div>';
+document.querySelectorAll('[data-check]').forEach(c=>c.onchange=()=>toggle(c.dataset.check,c.checked));
+document.querySelectorAll('[data-del-habit]').forEach(b=>b.onclick=()=>{data.habits=data.habits.filter(h=>h.id!=b.dataset.delHabit);persist();render()})}
+function renderGoals(){$('goalTotal').textContent=data.goals.length+' goals';
+$('goalList').innerHTML=data.goals.map(g=>`<div class="goal"><div class="goalline"><strong>${esc(g.name)}</strong><small>${g.date?'Target: '+esc(g.date):'No deadline'}</small></div><div class="progress"><span style="width:${+g.progress||0}%"></span></div><div class="goalline" style="margin:7px 0 0"><small>${+g.progress||0}% complete</small><span><button class="btn small" data-progress="${esc(g.id)}" data-step="-10">− 10%</button> <button class="btn small" data-progress="${esc(g.id)}" data-step="10">＋ 10%</button> <button class="delete" data-del-goal="${esc(g.id)}">×</button></span></div></div>`).join('')||'<div class="empty">Magsimula sa isang malinaw na goal.</div>';
+$('dashGoals').innerHTML=data.goals.slice(0,3).map(g=>`<div class="goal"><div class="goalline"><strong>${esc(g.name)}</strong><small>${+g.progress||0}%</small></div><div class="progress"><span style="width:${+g.progress||0}%"></span></div></div>`).join('')||'<div class="empty">No active goals yet.</div>';
+document.querySelectorAll('[data-progress]').forEach(b=>b.onclick=()=>{const g=data.goals.find(x=>x.id==b.dataset.progress);g.progress=Math.max(0,Math.min(100,(g.progress||0)+Number(b.dataset.step)));persist();render()});
+document.querySelectorAll('[data-del-goal]').forEach(b=>b.onclick=()=>{data.goals=data.goals.filter(g=>g.id!=b.dataset.delGoal);persist();render()})}
+const typeName={income:'Kita',expense:'Gastos',saving:'Ipon',debt:'Bayad utang'};
+function renderMoney(){const m=monthMoney();$('incomeTotal').textContent=peso(m.inc);$('expenseTotal').textContent=peso(m.exp+m.debt);$('savingTotal').textContent=peso(m.sav);$('netTotal').textContent=peso(m.left);$('savedStat').textContent=peso(m.sav);
+const by={};m.rows.filter(x=>x.type==='expense'||x.type==='debt').forEach(x=>{const k=x.wallet||'Personal';by[k]=(by[k]||0)+Number(x.amount)});const tot=m.exp+m.debt;
+$('breakdown').innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="goal"><div class="goalline"><strong>${esc(k)}</strong><small>${peso(v)} · ${Math.round(v/tot*100)}%</small></div><div class="progress"><span style="width:${v/tot*100}%"></span></div></div>`).join('')||'<div class="empty">Wala pang gastos ngayong buwan.</div>';
+$('moneyList').innerHTML=[...data.money].reverse().slice(0,30).map(x=>`<div class="list-item"><div><strong>${esc(x.note)}</strong><div class="muted" style="font-size:10px">${esc(typeName[x.type]||x.type)} · ${esc(x.wallet||'Personal')} · ${esc(x.date)}</div></div><div><strong class="${x.type==='income'?'good':''}">${x.type==='income'?'+':'-'}${peso(x.amount)}</strong> <button class="delete" data-del-money="${esc(x.id)}" aria-label="Delete">×</button></div></div>`).join('')||'<div class="empty">Wala pang transaction.</div>';
+document.querySelectorAll('[data-del-money]').forEach(b=>b.onclick=()=>{data.money=data.money.filter(x=>x.id!=b.dataset.delMoney);persist();render()})}
+function renderJournal(){const key=todayKey();$('journalDate').textContent=dateLabel.toUpperCase();if(!$('journalText').dataset.dirty)$('journalText').value=data.journals[key]||'';
+const e=Object.entries(data.journals).filter(x=>x[0]!==key).sort((a,b)=>b[0].localeCompare(a[0]));
+$('journalHistory').innerHTML=e.slice(0,8).map(([d,t])=>`<div class="list-item"><div><strong>${esc(d)}</strong><div class="muted" style="font-size:12px">${esc(String(t).slice(0,150))}${String(t).length>150?'…':''}</div></div></div>`).join('')||'<div class="empty">Dito lalabas ang mga dating reflection.</div>'}
+function renderScore(){const s=dayScore(),ms=moneyScore(),gp=goalPct(),miss=missing();
+$('lifeScore').textContent=s.total+'%';$('lifeRing').style.setProperty('--p',s.total+'%');$('verdict').textContent=verdict(s.total);
+$('scoreBig').textContent=s.total+'%';$('scoreRing').style.setProperty('--p',s.total+'%');$('scoreVerdict').textContent=verdict(s.total);
+const bar=(n,p,note)=>`<div class="goal"><div class="goalline"><strong>${n}</strong><small>${p===null?'Wala pang data':p+'%'}</small></div><div class="progress"><span style="width:${p||0}%"></span></div><small class="muted">${note}</small></div>`;
+$('scoreParts').innerHTML=bar('Habits ngayon',s.h,'70% ng daily score')+bar('Journal',s.j?100:0,'15% ng daily score')+bar('Nag-record ng pera',s.m?100:0,'15% ng daily score')+bar('Lagay ng pera ngayong buwan',ms,'Hiwalay sa daily score. 100% kung gastos + utang ay 70% pababa ng kita; 0% kung 120% pataas.')+bar('Average ng goals',gp,'Hiwalay sa daily score');
+$('missing').innerHTML=miss.map(x=>`<div class="list-item">⬜ ${esc(x)}</div>`).join('')||'<div class="empty good">✅ Nagawa mo lahat ngayong araw!</div>';
+const w=week();$('bars').innerHTML=w.map(d=>`<div><small>${d.pct}%</small><div class="col"><span style="height:${d.pct}%"></span></div><small>${d.label}</small></div>`).join('');
+const avg=Math.round(w.reduce((a,d)=>a+d.pct,0)/7);$('weekPct').textContent=avg+'%';$('weekBar').style.width=avg+'%'}
+function render(){renderHabits();renderGoals();renderMoney();renderJournal();renderScore();$('consistency').textContent=habitPct()+'%';$('habitCount').textContent=data.habits.length;$('goalCount').textContent=data.goals.filter(g=>(g.progress||0)<100).length}
+
+/* ---------- forms ---------- */
+$('addHabit').onclick=()=>{const name=$('newHabit').value.trim();if(!name)return;data.habits.push({id:Date.now(),name,cat:$('habitCategory').value});$('newHabit').value='';persist();render()};
+$('newHabit').onkeydown=e=>{if(e.key==='Enter')$('addHabit').click()};
+$('addGoal').onclick=()=>{const name=$('newGoal').value.trim();if(!name)return;data.goals.push({id:Date.now(),name,date:$('goalDate').value,progress:0});$('newGoal').value='';$('goalDate').value='';persist();render()};
+function addTx(type,amount,note,wallet){data.money.push({id:Date.now(),type,amount,note,wallet,date:todayKey()});persist();render()}
+$('addMoney').onclick=()=>{const a=Number($('moneyAmount').value),n=$('moneyNote').value.trim();if(!(a>0)||!n){$('moneyStatus').textContent='Lagyan ng description at amount.';return}addTx($('moneyType').value,a,n,$('moneyWallet').value);$('moneyAmount').value='';$('moneyNote').value='';$('moneyStatus').textContent='Na-save.'};
+$('noSpend').onclick=()=>{data.noSpend=todayKey();persist();render();$('moneyStatus').textContent='Noted: walang galaw ang pera ngayon.'};
+$('journalText').oninput=()=>$('journalText').dataset.dirty='1';
+$('saveJournal').onclick=()=>{data.journals[todayKey()]=$('journalText').value;delete $('journalText').dataset.dirty;persist();$('journalStatus').textContent='Saved on this device';render()};
+$('backupBtn').onclick=async()=>{$('backupText').value=JSON.stringify(data);$('backupText').select();try{await navigator.clipboard.writeText($('backupText').value);$('backupStatus').textContent='Nakopya. I-paste sa Notes o Messenger mo.'}catch(e){$('backupStatus').textContent='Kopyahin ang text sa box.'}};
+let armed=false;$('restoreBtn').onclick=()=>{let d;try{d=JSON.parse($('backupText').value);if(!Array.isArray(d.habits))throw 0}catch(e){$('backupStatus').textContent='Hindi valid ang backup.';return}if(!armed){armed=true;$('backupStatus').textContent='Papalitan nito ang data ngayon. Pindutin ulit ang Restore.';return}armed=false;data=clean(d);persist();render();setGender(data.gender);$('backupStatus').textContent='Na-restore.'};
+
+/* ---------- unified coach ---------- */
+const COACH_ID='unified_coach',OLD_IDS=['disiplina','pera','mentor','discipline','money'];
+/* backward compatibility: lumang coach IDs at chat -> unified_coach */
+(function migrate(){let changed=false;if(OLD_IDS.includes(data.coach)){data.coach=COACH_ID;changed=true}if(data.chats&&OLD_IDS.some(k=>data.chats[k])){data.chats[COACH_ID]=[...(data.chats[COACH_ID]||[]),...OLD_IDS.flatMap(k=>data.chats[k]||[])];OLD_IDS.forEach(k=>delete data.chats[k]);changed=true}if(changed)persist()})();
+const LENS={disiplina:['🔥 Disiplina',/disiplina|habit|tamad|mamaya|bukas na|procrastinat|consistent|routine|gising|tulog|puyat|workout|ensayo|nagawa|score|focus|oras/gi],pera:['₱ Pera',/pera|gastos|kita|kumita|ipon|utang|budget|bayad|bili|presyo|tubo|benta|invest|sahod|negosyo|sponsor|₱/gi],mentor:['🧭 Mentor',/goal|pangarap|plano|desisyon|career|buhay|leader|team|problema|strategy|future|kinabukasan|relasyon|payo/gi]};
+function lensOf(v){const r=Object.entries(LENS).map(([k,[,re]])=>[k,(v.match(re)||[]).length]).sort((a,b)=>b[1]-a[1]);return r[0][1]?r[0][0]:'mentor'}
+let history=(data.chats&&data.chats[COACH_ID]||[]).slice(-10);
+
+function bubble(side,text,lens){const d=document.createElement('div');d.className='bubble'+(side==='me'?' me':'');const s=document.createElement('small');s.textContent=side==='me'?'IKAW':'COACH';if(lens){const t=document.createElement('em');t.className='lens';t.textContent=LENS[lens][0];s.append(t)}const p=document.createElement('span');p.textContent=text;d.append(s,p);$('chat').append(d);scrollChat();return p}
+function scrollChat(){$('chat').scrollTop=$('chat').scrollHeight}
+
+function command(v){const m=v.trim().match(/^(gastos|gumastos|expense|kita|kumita|income|ipon|savings|bayad utang|utang)\s+(?:ako\s+)?(?:ng\s+)?(?:₱|php\s*|p(?=\d))?\s*(\d[\d,]*(?:\.\d+)?)\s*(?:pesos?|piso)?\s*(.*)$/i);if(!m)return null;const w=m[1].toLowerCase(),a=Number(m[2].replace(/,/g,''));if(!(a>0))return null;const t=/^(kita|kumita|income)/.test(w)?'income':/^(ipon|savings)/.test(w)?'saving':/utang/.test(w)?'debt':'expense';const note=m[3].replace(/^(sa|para sa|from|galing sa)\s+/i,'').trim()||typeName[t];const wallet=/talk\s*live/i.test(note)?'Talk Live':/isbl|liga/i.test(note)?'ISBL':'Personal';addTx(t,a,note,wallet);const s=monthMoney();return `Na-record: ${typeName[t]} ${peso(a)}, ${note}, sa ${wallet}. Natitira ngayong buwan: ${peso(s.left)}.`}
+const soft=/pagod|stress|hirap|overwhelm|lito|malungkot|lungkot|iyak|sakit|ayoko na|ayaw ko na|wala nang gana/i;
+const angry=()=>$('angryOn').checked;
+let intent='';
+const mura=()=>$('muraOn').checked&&angry();
+const crisis=/suicid|magpakamatay|mamatay na|ayoko na mabuhay|ayaw ko na mabuhay|kill myself|self.?harm|saktan ang sarili/i;
+
+const MENTOR=`You are the personal mentor inside the app BEST VERSION OF ME, with the judgment of a 30-year veteran (never claim to be human or licensed). Cover personal finance, business, discipline, leadership and personal growth. Goal: make the user wiser and independent, not reliant on you.
+Method: understand the real situation; find the root problem and risks; challenge weak assumptions and excuses; give a realistic plan using their actual resources; give specific actions with deadlines; ask them to report back. Ask when key information is missing.
+Money: use pesos; never invent figures; calculate carefully; essentials and debt first; emergency fund before investing; separate personal and business money; revenue is not profit; explain risk, never promise returns or push loans; refer regulated tax, legal or investment matters to a professional.
+Principles: truth over comfort, discipline over motivation, long-term over instant, action over planning. No empty praise or generic motivation. Never measure worth by wealth or popularity.`;
+let sample=null,aiReady=Promise.resolve();
+function context(){const mm=monthMoney(),s=dayScore();return JSON.stringify({whatUserTaughtYou:(data.lessons||'').slice(0,4000),today:todayKey(),dailyScore:s.total,notDoneToday:missing(),habits:data.habits.map(h=>({name:h.name,done:doneToday(h)})),goals:data.goals.map(g=>({name:g.name,progress:g.progress,target:g.date})),moneyThisMonth:{income:mm.inc,expense:mm.exp,debtPaid:mm.debt,saved:mm.sav,left:mm.left,recent:mm.rows.slice(-10).map(x=>[x.type,x.amount,x.note,x.wallet])},last7DaysHabitPct:week().map(d=>d.pct),journalToday:$('shareJournal').checked?data.journals[todayKey()]||'':undefined})}
+function moodOf(v){const m=v.toLowerCase();if(soft.test(m))return'pagod';if(/score|nagawa|okay ba|porsyento/.test(m))return missing().length?'kulang':'tapos';if(/tamad|mamaya|bukas na/.test(m))return'tamad';if(/pera|gastos|utang|ipon|money|kita/.test(m))return'pera';if(/^(hi|hello|uy|kumusta|kamusta|coach)\b/.test(m))return'bati';return''}
+function prompt(v,lens){const tone=angry()&&!soft.test(v)?'Tone: angry strict mentor, as the user asked. Short sharp sentences, call out excuses, end with an order to act. '+(mura()?'The user is an adult who asked for swearing: use Tagalog curses (tangina, putang ina, putik) aimed at the excuses and bad decisions.':'No cursing.'):'Tone: firm, calm and kind.';
+return MENTOR+`\nYou are one unified "Coach" (${data.gender==='female'?'female':'male'} persona). Lens to emphasise now: ${lens} (disiplina=habits, pera=money, mentor=strategy); blend the others when useful. ${tone} Even when angry, never insult their worth, intelligence, body or family, never shame or threaten. Drop anger and cursing if they sound exhausted, sad or in distress. Reply in natural Taglish, plain text without markdown (it is read aloud). Lead with the point. Under 60 words for simple questions, under 150 for real problems. You cannot record or change anything in the app. If they mention self-harm, gently give NCMH 1553 and 911.\nApp data: ${context()}`}
+
+/* ---------- request control + streaming ---------- */
+let current=null,lastSent={v:'',at:0};
+function cancelCurrent(){if(!current)return;const c=current;current=null;c.ctl.abort();c.row.classList.remove('typing','streaming');if(c.got)c.out.textContent+=' … (naputol)';else c.row.remove()}
+async function send(){const v=$('chatInput').value.trim();if(!v)return;
+if(typeof Live!=='undefined'&&Live.on){$('chatInput').value='';const done=command(v);if(done){bubble('me',v);bubble('coach',done);return}Live.sendText(v);return}const now=Date.now();if(v===lastSent.v&&now-lastSent.at<1200){$('chatInput').value='';return}lastSent={v,at:now};
+cancelCurrent();stopTalk();intent='';$('chatInput').value='';bubble('me',v);
+const lens=lensOf(v),danger=crisis.test(v),out=bubble('coach','',danger?null:lens),me={ctl:new AbortController(),out,row:out.parentElement,got:false};current=me;me.row.classList.add('typing');face('isip');
+let r='',keep=true,failed=false;const mad=angry()&&!soft.test(v)&&!danger,clip=!danger&&$('voiceOn').checked&&!!urls[moodOf(v)];
+const live=!danger&&!clip&&$('voiceOn').checked&&deviceVoice()?sentenceSpeaker(mad):null;
+const onText=t=>{if(current!==me||!t||t==='Thinking...')return;me.got=true;me.row.classList.remove('typing');me.row.classList.add('streaming');out.textContent=t;scrollChat();if(!me.faced){me.faced=true;faceFor(v,moodOf(v))}live&&live.push(t)};
+try{if(danger)r='Seryoso ako rito at mahalaga ka. Tumawag ngayon sa NCMH Crisis Hotline 1553, o sa 911 kung nasa panganib ka na. Sabihan mo rin ang isang taong pinagkakatiwalaan mo at magpasama ka. Ligtas ka ba ngayon?';
+else{r=command(v);if(!r){if(clip)playClip(moodOf(v));await Promise.race([aiReady,new Promise(ok=>setTimeout(ok,8000))]);if(current!==me)return;const msgs=[...history.slice(-10),{role:'user',content:v}];
+if(sample)r=await guarded(me.ctl.signal,async(signal,tick)=>(await sample([{role:'user',content:prompt(v,lens)},{role:'assistant',content:'Sige.'},...msgs],{cache:false,modelTier:'default',signal,onText:({text})=>{tick();onText(text)}})).text);
+else if(memKey)r=await guarded(me.ctl.signal,(signal,tick)=>gemini(prompt(v,lens),msgs,signal,t=>{tick();onText(t)}));
+else{keep=false;r='Naka-off pa ang AI ko. Buksan ang "I-on ang AI sa kopyang ito" sa itaas at i-paste ang libreng key.';$('keyBox').open=true}}}}
+catch(e){if(current!==me)return;keep=false;failed=true;live&&stopTalk();console.error('[Coach] request failed',JSON.stringify({code:e&&e.code,status:e&&e.status,detail:String(e&&(e.detail||e.message)||'').slice(0,300)}));r=errorText(e)}
+if(current!==me)return;current=null;me.row.classList.remove('typing','streaming');out.textContent=r;scrollChat();
+if(failed){face('kalmado');const b=document.createElement('button');b.className='btn small';b.textContent='↻ Retry';b.onclick=()=>{const mine=out.parentElement.previousElementSibling;if(mine&&mine.classList.contains('me'))mine.remove();out.parentElement.remove();lastSent={v:'',at:0};$('chatInput').value=v;send()};out.parentElement.append(b);return}
+if(keep){history.push({role:'user',content:v},{role:'assistant',content:r});history=history.slice(-20)}
+if(keep)faceFor(v,moodOf(v));else face('kalmado');
+if(clip&&keep&&player)return;if(live&&keep){live.end(r);return}intent='';speak(r,me.ctl.signal)}
+/* timeout: 25s bago ang unang salita, 20s na walang bagong piraso */
+function guarded(outer,run){const ctl=new AbortController();let t;
+return new Promise((ok,no)=>{const end=(f,x)=>{clearTimeout(t);outer.removeEventListener('abort',stop);f(x)};
+const stop=()=>{ctl.abort();end(no,{code:'cancelled'})};
+const arm=ms=>{clearTimeout(t);t=setTimeout(()=>{end(no,{code:'timeout',detail:ms/1000+'s'});ctl.abort()},ms)};
+outer.addEventListener('abort',stop);arm(25000);
+Promise.resolve().then(()=>run(ctl.signal,()=>arm(20000))).then(x=>end(ok,x),x=>end(no,x))})}
+function errorText(e){if(e&&e.code==='timeout')return'Walang sagot ang AI sa loob ng '+e.detail+' (timeout). Tingnan ang internet, tapos Retry.';
+if(e&&e.code==='network')return'Hindi maabot si Gemini (network, VPN, ad blocker o CORS). '+e.detail;
+if(e&&e.code==='rate_limited'&&e.status)return'Naubos muna ang limit (HTTP 429). '+String(e.detail).slice(0,160);return e&&e.code==='rate_limited'?'Naubos muna ang AI limit mo. Subukan ulit mamaya. Gumagana pa rin ang pag-record at Score Ko.':e&&e.code==='blocked'?'Hinarang ng AI ang sagot. Subukan ang ibang tanong, o i-off muna ang May mura.':e&&e.code==='gemini'?'Tinanggihan ni Gemini (HTTP '+e.status+'). '+String(e.detail).slice(0,160):e&&e.code==='not_granted'?'Hindi pinayagan ang AI. I-reload ang app at pindutin ang Allow.':'Hindi nakasagot ang AI ngayon. Subukan ulit.'}
+$('sendChat').onclick=send;$('chatInput').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!e.repeat)send()};
+const getKey=()=>{try{return localStorage.getItem('bvme_gkey')||''}catch(e){return ''}};
+let memKey=getKey(),goodModel='gemini-3.8-flash';
+async function gemini(system,msgs,signal,onText){const body=JSON.stringify({system_instruction:{parts:[{text:system}]},contents:msgs.map(m=>({role:m.role==='user'?'user':'model',parts:[{text:m.content}]})),generationConfig:{maxOutputTokens:1024,thinkingConfig:{thinkingLevel:'low'}}});let last;
+for(const model of [...new Set([goodModel,'gemini-3.8-flash','gemini-3.5-flash-lite'])]){const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':streamGenerateContent?alt=sse',{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':memKey},body}).catch(e=>{if(e.name==='AbortError')throw e;throw{code:'network',detail:e.message}});
+if(!res.ok){const j=await res.json().catch(()=>({}));last={code:res.status===429?'rate_limited':'gemini',status:res.status,detail:j.error?.message||''};console.warn('[Coach] Gemini',model,res.status,last.detail.slice(0,200));if(![404,429,500,503].includes(res.status))break;continue}
+goodModel=model;const rd=res.body.getReader(),dec=new TextDecoder();let buf='',text='';
+const eat=line=>{if(!line.startsWith('data:'))return;let j;try{j=JSON.parse(line.slice(5))}catch(e){return}if(j.error)throw{code:'gemini',status:j.error.code,detail:j.error.message};const t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');if(t){text+=t;onText(text)}};
+for(;;){const{value,done:end}=await rd.read();buf+=dec.decode(value||new Uint8Array(),{stream:!end});const lines=buf.split('\n');buf=lines.pop();lines.forEach(l=>eat(l.trim()));if(end)break}
+eat(buf.trim());if(!text.trim())throw{code:'blocked'};return text.trim()}throw last}
+$('saveKey').onclick=()=>{const k=$('gkey').value.trim();if(!k)return;memKey=k;try{localStorage.setItem('bvme_gkey',k)}catch(e){}$('gkey').value='';mode();$('keyBox').open=false;bubble('coach','Naka-save ang key. Sige, magtanong ka na.')};
+$('dropKey').onclick=()=>{memKey='';try{localStorage.removeItem('bvme_gkey')}catch(e){}mode()};
+function mode(){$('coachMode').textContent=sample?'✅ AI Coach · naka-on (Claude)':memKey?'✅ AI Coach · naka-on (Gemini)':'⚠️ Naka-off pa ang AI. I-paste ang key sa ibaba.';$('aiNote').hidden=!(sample||memKey);$('keyBox').hidden=!!sample;if(memKey)$('keyBox').open=false}
+
+/* ---------- boses ---------- */
+const synth=window.speechSynthesis;
+const CLIPS={bati:['Pagbati','Hoy! Ano na? May nagawa ka na ba?'],tamad:['Mamaya / tamad','Mamaya na naman?! Tumayo ka at simulan mo na!'],kulang:['Kulang ang score','Ang dami pang kulang! Tapusin mo iyan ngayon!'],tapos:['Kumpleto','Ayos! Ganyan dapat. Bukas ulit!'],pera:['Pera','Bantayan mo ang pera mo! Saan napunta?'],pagod:['Pagod (mahinahon)','Okay lang mapagod. Pahinga muna, tapos balik tayo.']};
+const urls={};let player=null;
+/* iOS/Android: iisang <audio> na ina-unlock sa unang tap, para hindi harangin ang boses na dumating mamaya */
+const sharedAudio=new Audio();sharedAudio.playsInline=true;sharedAudio.setAttribute('playsinline','');let mediaReady=false,speechReady=false;
+function unlockMedia(){
+  if(!speechReady&&window.speechSynthesis){speechReady=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+  if(mediaReady||!sharedAudio.paused)return;mediaReady=true;
+  sharedAudio.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';
+  const p=sharedAudio.play();p&&p.catch(()=>{mediaReady=false})}
+['click','touchend','keydown'].forEach(t=>document.addEventListener(t,unlockMedia,true));
+function idb(mode,fn){return new Promise((ok,no)=>{const o=indexedDB.open('bvme_voice',1);o.onupgradeneeded=()=>o.result.createObjectStore('c');o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('c',mode),q=fn(t.objectStore('c'));t.oncomplete=()=>ok(q.result);t.onerror=()=>no(t.error)}})}
+function setClip(k,blob){if(urls[k])URL.revokeObjectURL(urls[k]);if(blob)urls[k]=URL.createObjectURL(blob);else delete urls[k];$('st-'+k).textContent=blob?'✅ may boses':'wala pa'}
+$('clipList').innerHTML=Object.entries(CLIPS).map(([k,[n,l]])=>`<div class="list-item" style="flex-wrap:wrap"><div><strong>${n}</strong> <small class="muted" id="st-${k}">wala pa</small><div class="muted" style="font-size:12px">Sabihin: "${l}"</div></div><div><input type="file" accept="audio/*" id="up-${k}" style="max-width:200px"> <button class="btn small" id="play-${k}">▶</button> <button class="delete" id="del-${k}">×</button></div></div>`).join('');
+for(const k in CLIPS){$('up-'+k).onchange=async e=>{const x=e.target.files[0];if(!x)return;setClip(k,x);try{await idb('readwrite',st=>st.put(x,k))}catch(_){$('clipStatus').textContent='Hindi ma-save sa browser na ito; hanggang sa isara lang ang app.'}};$('play-'+k).onclick=()=>playClip(k);$('del-'+k).onclick=async()=>{setClip(k,null);$('up-'+k).value='';try{await idb('readwrite',st=>st.delete(k))}catch(_){}};idb('readonly',st=>st.get(k)).then(b=>b&&setClip(k,b)).catch(()=>{})}
+function playClip(k){if(!urls[k])return false;stopTalk();player=sharedAudio;player.src=urls[k];player.onplay=()=>talking(true);player.onended=done;player.play().catch(()=>{$('clipStatus').textContent='Hindi ma-play ang file. Subukan ang MP3 o WAV.'});return true}
+const MOODS={idle:['Handa na','M62 92h24','M114 92h24','M80 142h40'],isip:['Nag-iisip...','M62 90h24','M114 84l24-5','M84 142h32'],galit:['GALIT!','M60 80l28 18','M112 98l28-18','M76 150q24-20 48 0'],masaya:['Ayos!','M62 88q12-8 24 0','M114 88q12-8 24 0','M76 134q24 28 48 0'],kalmado:['Kalmado','M62 94q12-6 24-4','M114 90q12-2 24 4','M80 138q20 12 40 0']};
+function face(m){const f=$('face'),x=MOODS[m];if(!f||!f.getBBox){$('faceFallback').hidden=false;$('moodLabel').textContent=x[0];return}f.dataset.mood='';void f.offsetWidth;f.dataset.mood=m;$('moodLabel').textContent=x[0];$('browL').setAttribute('d',x[1]);$('browR').setAttribute('d',x[2]);$('mouth').setAttribute('d',x[3])}
+const talking=on=>$('face').classList.toggle('talk',on);
+function faceFor(v,k){face(crisis.test(v)||soft.test(v)||!angry()?'kalmado':k==='tapos'||/^(kita|kumita|income|ipon|savings|bayad utang)\b/i.test(v)?'masaya':'galit')}
+let turn=0;
+function done(){talking(false);relisten()}
+function wav(b64,mime){const raw=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));if(!/l16|pcm/i.test(mime||''))return new Blob([raw],{type:mime||'audio/wav'});const h=new DataView(new ArrayBuffer(44)),w=(o,t)=>[...t].forEach((c,i)=>h.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');h.setUint32(4,36+raw.length,true);w(8,'WAVEfmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,24000,true);h.setUint32(28,48000,true);h.setUint16(32,2,true);h.setUint16(34,16,true);w(36,'data');h.setUint32(40,raw.length,true);return new Blob([h,raw],{type:'audio/wav'})}
+/* ---------- avatar gender + voice profile ---------- */
+const PROFILES={male:{voices:[['Charon','Charon'],['Puck','Puck']],device:/angelo|\bmale\b/i,pitch:.85},female:{voices:[['Kore','Kore (firm)'],['Gacrux','Gacrux (mature)'],['Sulafat','Sulafat (warm)'],['Leda','Leda']],device:/blessica|\bfemale\b|rosa/i,pitch:1.15}};
+const gender=()=>data.gender==='female'?'female':'male';
+const deviceVoice=()=>!(memKey&&!sample)||$('aiVoice').value==='device';
+function setGender(g){data.gender=g==='female'?'female':'male';persist();const p=PROFILES[data.gender];$('g-'+data.gender).checked=true;$('face').dataset.gender=data.gender;$('faceFallback').textContent=data.gender==='female'?'👩‍🏫':'👨‍🏫';
+$('aiVoice').innerHTML=[...p.voices,['device','Device voice (mabilis)']].map(([v,n])=>`<option value="${v}">${n}</option>`).join('');const saved=(data.voice||{})[data.gender];if(saved)$('aiVoice').value=saved;if(!$('aiVoice').value)$('aiVoice').selectedIndex=0}
+function pickDevice(){if(!synth)return{};const all=synth.getVoices().filter(x=>/^(fil|tl)([-_]|$)/i.test(x.lang)),match=all.find(x=>PROFILES[gender()].device.test(x.name));return{voice:match||all[0],match:!!match}}
+function utterance(t,mad){const u=new SpeechSynthesisUtterance(t),{voice,match}=pickDevice();if(voice)u.voice=voice;u.lang=voice?voice.lang:'fil-PH';u.pitch=(match?1:PROFILES[gender()].pitch)*(mad?.92:1);u.rate=mad?1.12:1;u.onstart=()=>talking(true);return u}
+/* binabasa agad ang bawat buong pangungusap habang nag-i-stream */
+function sentenceSpeaker(mad){if(!synth||!$('robotOn').checked)return null;const me=++turn;let used=0,full=false;
+const say=t=>{if(me!==turn||!t.trim())return;const u=utterance(t.trim(),mad);u.onend=u.onerror=()=>{if(me===turn&&full&&!synth.pending)done()};synth.speak(u)};
+return{push(t){const m=t.slice(used).match(/^[\s\S]*[.!?](\s|$)/);if(m){used+=m[0].length;say(m[0])}},end(t){full=true;const rest=t.slice(used);used=t.length;if(rest.trim())say(rest);else if(!synth.speaking&&!synth.pending)done()}}}
+function robot(t,mad){if(!synth||!$('robotOn').checked){done();return}synth.cancel();const u=utterance(t,mad);u.onend=done;u.onerror=()=>talking(false);synth.speak(u)}
+const ttsCache=new Map();let goodTts='gemini-3.8-flash-tts';
+async function geminiVoice(t,mad,signal){const voice=$('aiVoice').value,key=voice+mad+t;if(ttsCache.has(key))return ttsCache.get(key);const style=(mad?'Galit na Pilipinong coach: malakas, mabilis, madiin, parang totoong taong nanenermon.':'Kalmado at natural na Pilipinong mentor.')+(gender()==='female'?' Babae.':' Lalaki.')+' Natural na Tagalog.';let why='';
+for(const model of [...new Set([goodTts,'gemini-3.8-flash-tts','gemini-3.8-flash-lite-tts'])]){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':memKey},body:JSON.stringify({contents:[{role:'user',parts:[{text:t,speech_metadata:{style}}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{voice}}}})});
+if(r.ok){const d=(await r.json()).candidates?.[0]?.content?.parts?.find(p=>p.inlineData)?.inlineData;if(d){goodTts=model;const b=wav(d.data,d.mimeType);ttsCache.set(key,b);if(ttsCache.size>20)ttsCache.delete(ttsCache.keys().next().value);return b}why='walang audio'}else why=r.status===429?'ubos muna ang libreng limit':'error '+r.status}throw new Error(why)}
+async function speak(t,signal){const k=intent;intent='';const me=++turn;if(!$('voiceOn').checked){relisten();return}if(k&&playClip(k))return;const mad=angry()&&!soft.test(t)&&!/1553/.test(t);
+if(!deviceVoice()){$('voiceInfo').textContent='Ginagawa ang boses...';try{const b=await guarded(signal||new AbortController().signal,s=>geminiVoice(t,mad,s));if(me!==turn)return;if(player)player.pause();player=sharedAudio;player.src=URL.createObjectURL(b);player.onplay=()=>talking(true);player.onended=done;await player.play();$('voiceInfo').textContent='Boses: Gemini ('+$('aiVoice').value+')';return}catch(e){if(me!==turn)return;$('voiceInfo').textContent='Hindi nagamit ang Gemini na boses ('+(e.message||e.code)+'). Boses ng device muna.'}}
+robot(t,mad)}
+function tagalog(v){return v.find(x=>/^(fil|tl)([-_]|$)/i.test(x.lang))}
+function voiceNote(f){$('voiceInfo').textContent=f?'Tagalog na boses: '+f.name:'Walang nakitang Tagalog na boses sa device na ito, kaya baka tunog Ingles. I-install ang Filipino voice sa Text-to-speech settings ng phone.'}
+if(synth){const c=()=>{const v=synth.getVoices();if(v.length)voiceNote(tagalog(v))};c();synth.onvoiceschanged=c}
+function stopTalk(){turn++;talking(false);if(player)player.pause();if(synth){synth.cancel()}}
+$('voiceOn').onchange=()=>{if(!$('voiceOn').checked)stopTalk()};
+$('aiVoice').onchange=()=>{data.voice={...(data.voice||{}),[gender()]:$('aiVoice').value};persist()};
+['male','female'].forEach(g=>$('g-'+g).onchange=()=>{stopTalk();setGender(g)});
+$('testVoice').onclick=()=>{if(Live.on){$('liveNote').textContent='Tapusin muna ang Live bago mag-test ng boses.';return}$('voiceOn').checked=true;intent='bati';face(angry()?'galit':'masaya');speak(angry()?`Hoy! Coach mo ito. ${dayScore().total} percent ka pa lang ngayon. Gumalaw ka!`:`Kumusta! Coach mo ito. ${dayScore().total} percent ka ngayon.`)};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false,dict=null;
+function micState(on,msg){listening=on;$('micBtn').textContent=on?'⏹ Tigil':'🎤 Magsalita';$('micStatus').textContent=msg||(on?'Nakikinig...':'')}
+function startNative(){if(!SR||listening)return;rec=new SR();rec.lang='fil-PH';rec.interimResults=false;rec.onresult=e=>{$('chatInput').value=e.results[0][0].transcript;send()};rec.onerror=e=>{$('handsFree').checked=false;micState(false,'Hindi gumana ang mic ('+e.error+'). I-type, o gamitin ang mic ng keyboard mo.')};rec.onend=()=>{if(listening)micState(false)};try{rec.start();micState(true)}catch(e){micState(false,'Hindi ma-start ang mic.')}}
+function relisten(){if($('handsFree').checked&&!dict&&$('coach').classList.contains('active'))setTimeout(startNative,300)}
+$('micBtn').onclick=()=>{stopTalk();if(dict){if(listening)dict.stop();else{dict.start().catch(()=>micState(false,'Hindi pinayagan ang mic. Mag-type na lang.'))}return}if(listening){$('handsFree').checked=false;rec&&rec.abort();micState(false);return}if(!SR){micState(false,'Walang voice input ang browser na ito. Gamitin ang mic ng keyboard mo.');return}startNative()};
+
+$('lessons').value=data.lessons||'';$('saveLessons').onclick=()=>{data.lessons=$('lessons').value;persist();$('lessonStatus').textContent='Na-save. Gagamitin ito ng mentor.'};
+let hour=new Date().getHours();$('greeting').textContent=(hour<12?'Good morning':hour<18?'Good afternoon':'Good evening')+'.';$('today').textContent=dateLabel;render();setGender(data.gender);bubble('coach','Coach mo ito. Disiplina, pera o diskarte, isang chat lang. Ano, may nagawa ka na ba?');history.forEach(m=>bubble(m.role==='user'?'me':'coach',m.content));mode();
+/* extra kapag naka-open bilang claude.ai artifact */
+if(window.claude&&window.claude.use){$('coachMode').textContent='Kinokonekta ang AI mentor...';aiReady=claude.use('sample').then(s=>{sample=s;mode()}).catch(()=>mode());claude.use('dictation').then(d=>{if(!d)return;dict=d;$('handsFreeWrap').hidden=true;let said='';d.onFinal(({text})=>{said+=(said?' ':'')+text;$('chatInput').value=said});d.onPartial(({text})=>{$('chatInput').value=(said+' '+text).trim()});d.onState(({state})=>{const on=state==='listening';micState(on);if(state==='idle'&&said){$('chatInput').value=said;said='';send()}})}).catch(()=>{})}
+</script>
+<script id="bargeGate">
+/* Barge-in gate: nagpapasya kung sinasadyang pagsasalita ang naririnig. Frame = 512 samples @16kHz = 32 ms. */
+const BARGE={ /* win = tinitingnang frames, need = ilan dapat active, voiced = ilan dapat may tono ng boses */
+  low:     {win:14,need:11,voiced:5,run:7,mult:3.6,min:.028,echo:.040},
+  balanced:{win:12,need:9,voiced:4,run:6,mult:3.0,min:.020,echo:.032},
+  high:    {win:10,need:8,voiced:3,run:0,mult:2.4,min:.014,echo:.024}};
+class BargeGate{
+  constructor(){this.floor=.006;this.cal=[];this.calibrated=false;this.hist=[]}
+  calibrate(rms){ /* ~0.8 s na ingay sa paligid; 30th percentile para hindi masira kung may biglang salita */
+    this.cal.push(rms);if(this.cal.length<25)return false;
+    const s=[...this.cal].sort((a,b)=>a-b);this.floor=Math.max(.002,Math.min(.05,s[Math.floor(s.length*.3)]));this.calibrated=true;return true}
+  features(x){
+    const N=512;let sq=0,peak=0,mean=0;for(let i=0;i<N;i++)mean+=x[i];mean/=N;
+    for(let i=0;i<N;i++){const v=x[i]-mean;sq+=v*v;peak=Math.max(peak,Math.abs(v))}
+    const rms=Math.sqrt(sq/N),crest=rms?peak/rms:0;
+    /* spectrum (radix-2 FFT) */
+    const re=new Float32Array(N),im=new Float32Array(N);
+    for(let i=0,j=0;i<N;i++){re[j]=(x[i]-mean)*(.5-.5*Math.cos(2*Math.PI*i/N));let b=N>>1;while(j&b){j^=b;b>>=1}j|=b}
+    for(let len=2;len<=N;len<<=1){const a=-2*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);
+      for(let i=0;i<N;i+=len){let cr=1,ci=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,tr=re[q]*cr-im[q]*ci,ti=re[q]*ci+im[q]*cr;
+        re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const c=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=c}}}
+    let total=1e-12,speech=0,logSum=0,sum=0,bins=0;
+    for(let k=2;k<N/2;k++){const hz=k*31.25,e=re[k]*re[k]+im[k]*im[k]+1e-12;total+=e;if(hz>=300&&hz<=3400)speech+=e;if(hz>=100&&hz<=4000){logSum+=Math.log(e);sum+=e;bins++}}
+    const flat=Math.exp(logSum/bins)/(sum/bins),band=speech/total;          /* flat: 1 = hiss/ingay, 0 = may tono */
+    /* periodicity sa 80-400 Hz = may boses (vocal cords) */
+    let pitch=0;for(let lag=40;lag<=200;lag++){let ab=0,aa=0,bb=0;for(let i=0;i+lag<N;i+=2){const a=x[i]-mean,b=x[i+lag]-mean;ab+=a*b;aa+=a*a;bb+=b*b}
+      const r=ab/Math.sqrt(aa*bb+1e-12);if(r>pitch)pitch=r}
+    return{rms,crest,flat,band,pitch}}
+  /* o = {level, busy (nagsasalita/nag-iisip si coach), echo (speaker), grace (kasisimula lang ni coach)} */
+  push(f,o){
+    const P=BARGE[o.level]||BARGE.balanced;
+    let thr=Math.max(this.floor*P.mult,o.echo?P.echo:P.min);if(o.grace)thr*=1.4;
+    const loud=f.rms>thr,impulse=loud&&f.crest>6,hiss=f.flat>.55;
+    const active=loud&&!impulse&&!hiss,voiced=active&&f.pitch>.5&&f.flat<.35&&f.band>.2;
+    const win=o.busy?P.win+(o.grace?3:0):5,need=o.busy?P.need+(o.grace?3:0):4,needV=o.busy?P.voiced:2;
+    this.hist.push({loud,active,voiced,impulse,hiss});if(this.hist.length>20)this.hist.shift();
+    const w=this.hist.slice(-win);let n=0,v=0,gap=0,maxGap=0,started=false,cur=0,run=0;const needRun=o.busy?P.run:0;
+    for(const h of w){if(h.active){n++;started=true;maxGap=Math.max(maxGap,gap);gap=0}else if(started)gap++;if(h.voiced)v++;cur=h.active?cur+1:0;run=Math.max(run,cur)}
+    const confirmed=active&&n>=need&&v>=needV&&maxGap<=4&&run>=needRun;            /* run: tawang ha-ha = maiikling buga lang */
+    const candidate=this.hist.slice(-6).filter(h=>h.active).length>=3;
+    if(!o.busy&&!o.talking){if(!loud)this.floor=this.floor*.95+f.rms*.05;else if(!voiced)this.floor=Math.min(.05,this.floor*.995+f.rms*.005)}
+    const why=impulse?'impulse (palakpak/click)':hiss&&loud?'hiss/hininga/bahing':!loud?'mahina':v<needV?'walang tono ng boses':maxGap>4||run<needRun?'putol-putol (tawa?)':n<need?'masyadong maikli':'ok';
+    return{loud,active,voiced,thr,n,v,need,needV,candidate,confirmed,why,confidence:Math.min(1,n/need)*.6+Math.min(1,v/needV)*.4}}
+  reset(){this.hist=[]}
+}
+</script>
+<script>
+/* ============ LIVE VOICE: mic -> AEC/NS/AGC -> VAD -> Gemini Live (WebSocket) -> barge-in -> audio queue ============ */
+const Live=(()=>{
+const MODELS=['gemini-4-live','gemini-3.8-live'];
+const URL_BASE='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=';
+const IDLE_MS=5*60*1000;                 /* auto-off kapag walang usapan, para hindi maubos ang limit */
+const artifact=!!window.claude?.use;
+const AC=window.AudioContext||window.webkitAudioContext;
+const touch=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const inApp=/FBAN|FBAV|FB_IAB|Instagram|Line\/|Messenger|TikTok|musical_ly|BytedanceWebview|MicroMessenger|Snapchat|; wv\)/i.test(navigator.userAgent);
+const log=(what,info)=>console.error('[Live] '+what,JSON.stringify(info||{}));
+
+/* ---------- state ---------- */
+let on=false,muted=false,ws=null,ready=false,gen=0,modelIx=0,handle='',retries=0;
+let mic=null,micSrc=null,ctx=null,capture=null,player=null,loop=null,speakerEl=null,nodes=[],engine='';
+let run=0,heard=false,lastSaid='',silentTurns=0,devices='';
+let playing=false,playStopped=0,generating=false,dropping=false;
+let quiet=0,talkingUser=false,zeroed=false,preroll=[],lastActivity=0,timers={};
+let userP=null,coachP=null,userText='',coachText='',calmed=false;
+const doneCalls=new Set();
+let paused=false;
+const gate=new BargeGate();let holding=false,releaseUntil=0,speakStart=0,duckNode=null,ducked=false,calmFrames=0,candidate=null,frameNo=0;
+const dbgLines=[];
+function dbg(ev,o){const line=new Date().toLocaleTimeString('en-GB')+' '+ev+' '+Object.entries(o||{}).map(([k,v])=>k+'='+(typeof v==='number'?+v.toFixed(3):v)).join(' ');
+  console.log('[Barge] '+line);dbgLines.push(line);if(dbgLines.length>80)dbgLines.shift();$('dbgLog').textContent=dbgLines.join('\n')}
+const vals=(f,r)=>({rms:f.rms,floor:gate.floor,thr:r.thr,conf:r.confidence,active:r.n+'/'+r.need,voiced:r.v+'/'+r.needV});
+function duck(yes){if(ducked===yes||!duckNode)return;ducked=yes;duckNode.gain.setTargetAtTime(yes?.25:1,ctx.currentTime,yes?.02:.08)}
+const phones=()=>$('headphones').checked;
+
+const LABEL={off:'Naka-off ang Live',connecting:'⏳ Kumokonekta...',listening:'👂 Nakikinig',thinking:'💭 Nag-iisip',speaking:'🗣️ Nagsasalita',interrupted:'✋ Naputol, sige ikaw',muted:'🔇 Naka-mute'};
+let state='off';
+function setState(s){if(muted&&on&&(s==='listening'))s='muted';state=s;const calm=calmed||!angry();
+  face(s==='thinking'||s==='connecting'?'isip':s==='speaking'?(calm?'kalmado':'galit'):s==='off'?'idle':'kalmado');
+  $('moodLabel').textContent=LABEL[s];$('moodLabel').hidden=s!=='off';$('face').dataset.live=s;$('liveState').textContent=LABEL[s];$('liveState').dataset.s=s;talking(s==='speaking')}
+function note(t){$('liveNote').textContent=t||''}
+
+/* ---------- mic + speaker ---------- */
+const within=(p,ms,name)=>new Promise((ok,no)=>{const t=setTimeout(()=>no(Object.assign(new Error('timeout'),{name})),ms);p.then(v=>{clearTimeout(t);ok(v)},e=>{clearTimeout(t);no(e)})});
+/* DAPAT tawagin nang direkta sa loob ng tap, bago ang anumang await (iOS/Android autoplay policy) */
+function unlock(){
+  if(!AC)throw Object.assign(new Error('Walang Web Audio ang browser na ito'),{name:'NoWebAudio'});
+  try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
+  ctx=new AC();const p=ctx.resume();const s=ctx.createBufferSource();s.buffer=ctx.createBuffer(1,1,ctx.sampleRate);s.connect(ctx.destination);s.start(0);return p}
+function getMic(){
+  const ask=c=>navigator.mediaDevices.getUserMedia({audio:c});
+  const p=ask({echoCancellation:true,noiseSuppression:true,autoGainControl:true}).catch(e=>{if(e.name==='OverconstrainedError')return ask(true);throw e});
+  let late=false;p.then(st=>{if(late)st.getTracks().forEach(t=>t.stop())},()=>{});
+  const hint=setTimeout(()=>note('Hinihintay ang mic permission. Pindutin ang "Allow" sa popup ng browser.'),4000);
+  return within(p,30000,'PermissionTimeout').catch(e=>{late=true;throw e}).finally(()=>clearTimeout(hint))}
+/* AudioWorklet muna (same-origin file); kapag hinarang (hal. file://), ScriptProcessorNode */
+async function makeNodes(){
+  const sink=ctx.createGain();sink.gain.value=0;sink.connect(ctx.destination);
+  try{
+    if(!ctx.audioWorklet||!window.AudioWorkletNode)throw new Error('walang AudioWorklet');
+    /* 1) static file kung meron  2) parehong code na nasa loob ng HTML */
+    try{await within(ctx.audioWorklet.addModule('audio-worklet-processor.js'),6000,'WorkletTimeout')}
+    catch(e){const u=URL.createObjectURL(new Blob([$('audioCores').textContent],{type:'text/javascript'}));
+      try{await within(ctx.audioWorklet.addModule(u),6000,'WorkletTimeout')}finally{URL.revokeObjectURL(u)}}
+    capture=new AudioWorkletNode(ctx,'capture');player=new AudioWorkletNode(ctx,'player',{outputChannelCount:[1]});engine='AudioWorklet';
+    capture.connect(sink);nodes=[capture,player,sink]
+  }catch(e){
+    log('AudioWorklet blocked, gamit ang ScriptProcessor',{name:e.name,message:e.message});
+    if(!ctx.createScriptProcessor)throw e;
+    const cn=ctx.createScriptProcessor(1024,1,1),pn=ctx.createScriptProcessor(1024,1,1),cp={},pp={};
+    const cc=new CaptureCore(ctx.sampleRate,m=>cp.onmessage&&cp.onmessage({data:m}));
+    const pc=new PlayerCore(ctx.sampleRate,m=>setTimeout(()=>pp.onmessage&&pp.onmessage({data:m}),0));
+    cn.onaudioprocess=ev=>cc.push(ev.inputBuffer.getChannelData(0));
+    pn.onaudioprocess=ev=>pc.fill(ev.outputBuffer.getChannelData(0));
+    pp.postMessage=m=>pc.message(m);cn.connect(sink);
+    capture={port:cp,input:cn};player={port:pp,connect:d=>pn.connect(d),disconnect:()=>pn.disconnect()};engine='ScriptProcessor';nodes=[cn,pn,sink]
+  }
+  duckNode=ctx.createGain();ducked=false;player.connect(duckNode);nodes.push(duckNode);
+  capture.port.onmessage=e=>onMic(e.data);player.port.onmessage=e=>onPlayer(e.data);
+  player.port.postMessage({type:'rate',rate:+$('rate').value})}
+function wireMic(){micSrc?.disconnect();micSrc=ctx.createMediaStreamSource(mic);micSrc.connect(capture.input||capture);
+  const t=mic.getAudioTracks()[0];t.enabled=!muted;t.onended=()=>swapMic();/* mute nang lampas 3s (tawag, ibang app): huwag maghintay nang walang hanggan */
+  t.onmute=()=>{note('Na-mute ng phone ang mic...');clearTimeout(timers.mute);timers.mute=setTimeout(()=>{if(on&&t.muted)pause('Kinuha ng tawag o ibang app ang mic.')},3000)};
+  t.onunmute=()=>{clearTimeout(timers.mute);note('Bumalik na ang mic.')}}
+/* huwag kusang mag-lock ang screen habang may tawag */
+let wake=null;
+async function keepAwake(){const my=run;try{const w=await navigator.wakeLock?.request('screen');if(w&&(my!==run||!on))w.release();else wake=w}catch(e){log('wake lock unavailable',{message:e.message})}}
+function releaseAwake(){try{wake?.release()?.catch(()=>{})}catch(e){}wake=null}
+/* desktop Chrome/Edge lang: idaan sa lokal na WebRTC para makita ng echo canceller. Sa phone, diretso sa speaker. */
+async function output(){
+  if(!touch&&window.chrome&&window.RTCPeerConnection){try{await loopback();return}catch(e){log('loopback failed',{message:e.message});loop?.forEach(p=>p.close());loop=null;duckNode.disconnect()}}
+  duckNode.connect(ctx.destination)}
+async function loopback(){const dest=ctx.createMediaStreamDestination();duckNode.connect(dest);
+  const a=new RTCPeerConnection(),b=new RTCPeerConnection();loop=[a,b];
+  a.onicecandidate=e=>e.candidate&&b.addIceCandidate(e.candidate);b.onicecandidate=e=>e.candidate&&a.addIceCandidate(e.candidate);
+  const got=new Promise(ok=>{b.ontrack=e=>ok(e.streams[0]||new MediaStream([e.track]))});
+  dest.stream.getTracks().forEach(t=>a.addTrack(t,dest.stream));
+  await a.setLocalDescription(await a.createOffer());await b.setRemoteDescription(a.localDescription);
+  await b.setLocalDescription(await b.createAnswer());await a.setRemoteDescription(b.localDescription);
+  speakerEl=new Audio();speakerEl.playsInline=true;speakerEl.srcObject=await within(got,2500,'LoopbackTimeout');await within(speakerEl.play(),2500,'PlayTimeout')}
+function closeAudio(){releaseAwake();try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}mic?.getTracks().forEach(t=>{t.onended=null;t.stop()});micSrc?.disconnect();nodes.forEach(n=>{n.onaudioprocess=null;try{n.disconnect()}catch(e){}});
+  loop?.forEach(p=>p.close());if(speakerEl){speakerEl.pause();speakerEl.srcObject=null}
+  if(ctx){ctx.onstatechange=null;ctx.close().catch(()=>{})}mic=micSrc=ctx=capture=player=loop=speakerEl=null;nodes=[]}
+
+/* ---------- audio route: earphones / speaker / bluetooth ---------- */
+const deviceList=async()=>(await navigator.mediaDevices.enumerateDevices()).filter(d=>/^audio/.test(d.kind)).map(d=>d.kind+d.deviceId).sort().join();
+let swapping=false;
+async function swapMic(){
+  if(!on||swapping||!capture)return;swapping=true;const my=run;
+  try{const st=await getMic();if(!on||my!==run){st.getTracks().forEach(t=>t.stop());return}
+    mic?.getTracks().forEach(t=>{t.onended=null;t.stop()});mic=st;wireMic();await within(ctx.resume(),3000,'ResumeTimeout');
+    if($('headphones').checked){$('headphones').checked=false;data.headphones=false;persist()}
+    note('Nagbago ang audio device. In-on ulit ang echo guard; i-check ang "Naka-earphones" kung naka-earphones ka.')}
+  catch(e){if(my===run)fail(micError(e),e)}finally{swapping=false}}
+navigator.mediaDevices?.addEventListener?.('devicechange',()=>{clearTimeout(timers.dev);timers.dev=setTimeout(async()=>{if(!on||!capture)return;const now=await deviceList().catch(()=>devices);if(now!==devices){devices=now;swapMic()}},800)});
+
+/* ---------- errors ---------- */
+function micError(e){
+  const how=ios?'iPhone: sa Safari, pindutin ang "aA" o menu sa address bar → Website Settings → Microphone → Allow. O Settings app → Apps → Safari → Microphone.':touch?'Android Chrome: pindutin ang icon sa kaliwa ng address → Permissions → Microphone → Allow. Tingnan din ang Settings → Apps → Chrome → Permissions.':'I-click ang icon sa kaliwa ng address bar → Microphone → Allow.';
+  const map={NotAllowedError:'Hindi pinayagan ang mic. '+how,PermissionTimeout:'Walang sagot sa mic permission. '+how,SecurityError:'Hinarang ang mic dahil naka-preview o sandbox ang page. Buksan ang naka-host na https link sa Chrome o Safari.',NotFoundError:'Walang nakitang mikropono.',NotReadableError:'Ginagamit ng ibang app ang mic. Isara iyon, tapos Retry.',ResumeTimeout:'Ayaw magsimula ng audio. Pindutin ulit ang Retry.'};
+  return (map[e.name]||'Hindi ma-setup ang audio: '+e.message)+(inApp?' Nasa loob ka ng app browser (hal. Messenger/FB); buksan ang link sa Chrome o Safari.':'')+' ['+e.name+']'}
+function blocker(){
+  if(artifact)return'Hindi gumagana ang Live Call sa claude.ai artifact. I-host ang file sa https.';
+  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)return'Kailangan ng https (o localhost) para sa mic. Ang page na ito ay '+location.protocol+'// kaya hinaharang ng browser. I-upload ang files sa GitHub Pages o Netlify at buksan ang https link.';
+  if(navigator.onLine===false)return'Walang internet.';return''}
+function showError(msg,label){$('liveErrorText').textContent=msg;$('liveError').hidden=false;$('liveRetry').textContent=label||'↻ Retry';$('copyLink').hidden=!inApp;$('liveError').scrollIntoView?.({block:'nearest'})}
+function fail(msg,e){log('failed',{name:e?.name,message:e?.message,detail:msg});stop();showError(msg)}
+
+/* ---------- VAD + barge-in state machine ---------- */
+const b64=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)};
+const wsSend=o=>{if(ws&&ready&&ws.readyState===1)ws.send(JSON.stringify(o))};
+const sendPcm=buf=>wsSend({realtimeInput:{audio:{data:b64(buf),mimeType:'audio/pcm;rate=16000'}}});
+/* State machine ng pagsingit
+   IDLE (tahimik si coach)  -> ipinapadala lahat ng audio; server VAD ang nagtatapos ng turn
+   BUSY (nag-iisip/nagsasalita) -> KATAHIMIKAN ang ipinapadala para hindi putulin ng server
+        -> CANDIDATE (may malakas na tunog): hinaan ang boses (duck), huwag pang putulin
+             -> CONFIRMED (tuloy-tuloy + tunog boses): putulin, ipadala ang pre-roll  -> TALKING
+             -> hindi pumasa: ibalik ang lakas, i-log ang dahilan                    -> BUSY */
+const silence=new ArrayBuffer(1024);
+function onMic({pcm,rms}){
+  $('micLevel').style.width=(muted?0:Math.min(100,rms*600))+'%';
+  if(!on||muted)return;
+  const i16=new Int16Array(pcm),f=gate.features(Float32Array.from(i16,v=>v/32768)),level=$('bargeLevel').value;
+  if(!gate.calibrated){if(gate.calibrate(f.rms))dbg('calibrated',{floor:gate.floor});sendPcm(silence);return}
+  if(!ready)return;
+  const now=Date.now();
+  preroll.push(pcm);if(preroll.length>20)preroll.shift();            /* ~640 ms, para buo ang unang salita */
+  if(holding){lastActivity=now;sendPcm(pcm);return}
+  if(now<releaseUntil){sendPcm(silence);return}                      /* para malaman ng server na tapos ka na */
+  if(talkingUser&&now-lastActivity>30000){talkingUser=false;gate.floor=Math.min(.05,f.rms)}
+
+  const echo=!phones()&&(playing||now-playStopped<250);
+  const busy=playing||generating||state==='thinking'||echo;
+  const r=gate.push(f,{level,busy,echo,talking:talkingUser,grace:playing&&now-speakStart<600});
+  const manual=$('holdMode').checked&&busy;
+  if(++frameNo%8===0)$('dbgNow').textContent=Object.entries(vals(f,r)).map(([k,v])=>k+' '+(typeof v==='number'?v.toFixed(3):v)).join(' · ')+' · '+state;
+
+  /* soft duck + log ng mga tunog na hindi pumasa */
+  if(busy&&!talkingUser&&!manual){
+    if(r.loud){calmFrames=0;if(!candidate)candidate={frames:0,peak:0,why:{}};candidate.frames++;candidate.peak=Math.max(candidate.peak,f.rms);candidate.why[r.why]=(candidate.why[r.why]||0)+1;
+      if(playing&&r.candidate&&!ducked){duck(true);dbg('duck',vals(f,r))}}
+    else if(candidate&&++calmFrames>=8){const why=Object.entries(candidate.why).filter(x=>x[0]!=='ok').sort((a,b)=>b[1]-a[1])[0];
+      dbg('ignored',{ms:candidate.frames*32,peak:candidate.peak,floor:gate.floor,reason:why?why[0]:'masyadong maikli'});candidate=null;duck(false)}
+  }
+
+  if(!talkingUser&&r.confirmed&&!manual){
+    talkingUser=true;heard=false;quiet=0;lastActivity=now;unwatch();candidate=null;
+    if(playing||generating){dbg('INTERRUPT',{...vals(f,r),reason:'tuloy-tuloy na boses',level});bargeIn()}else{duck(false);setState('listening')}
+  }else if(talkingUser){
+    quiet=r.active?0:quiet+1;
+    if(quiet>=20){talkingUser=false;lastActivity=now;gate.reset();   /* ~640 ms tahimik = tapos ka na */
+      if(!playing){setState('thinking');watch(12000)}}
+  }
+
+  if(busy&&!talkingUser){zeroed=true;sendPcm(silence);return}
+  if(zeroed&&talkingUser){zeroed=false;preroll.forEach(sendPcm);preroll=[];return}
+  zeroed=false;sendPcm(pcm)
+}
+/* manual na pagsingit */
+function holdStart(e){e.preventDefault();if(!on||!ready||muted||holding)return;try{e.pointerId!==undefined&&$('holdBtn').setPointerCapture(e.pointerId)}catch(_){}
+  holding=true;releaseUntil=0;candidate=null;heard=false;unwatch();$('holdBtn').classList.add('holding');dbg('INTERRUPT',{reason:'hold button'});
+  if(playing||generating)bargeIn();setState('listening')}
+function holdEnd(){if(!holding)return;holding=false;talkingUser=false;zeroed=false;preroll=[];releaseUntil=Date.now()+900;$('holdBtn').classList.remove('holding');gate.reset();
+  if(on){setState('thinking');watch(12000)}}
+function bargeIn(){
+  duck(false);player?.port.postMessage({type:'clear'});          /* agad na tahimik + burado ang nakapilang audio */
+  playing=false;playStopped=0;
+  if(generating)dropping=true;                       /* itapon ang paparating pang piraso ng lumang sagot */
+  if(coachP&&coachText){coachP.textContent=coachText+' … (naputol)'}
+  finishTurn();setState('interrupted');
+  clearTimeout(timers.int);timers.int=setTimeout(()=>{if(state==='interrupted')setState('listening')},700)
+}
+function onPlayer({on:p,level}){
+  if(!on)return;
+  if(p){if(!playing){playing=true;speakStart=Date.now();if(!holding){talkingUser=false;gate.reset()}setState('speaking')}lastActivity=Date.now();$('mouthOpen').setAttribute('ry',String(3+Math.min(18,level*110)))}
+  else if(playing){playing=false;playStopped=Date.now();duck(false);candidate=null;if(!generating)setState('listening')}
+}
+
+/* ---------- walang sagot: huwag hayaang ma-stuck ---------- */
+function unwatch(){clearTimeout(timers.watch)}
+function watch(ms){clearTimeout(timers.watch);timers.watch=setTimeout(stalled,ms)}
+function stalled(){
+  if(!on||(state!=='thinking'&&!generating))return;
+  if(playing){watch(5000);return}
+  const real=heard||generating,said=lastSaid;generating=dropping=false;
+  if(!real&&++silentTurns<2){setState('listening');return}          /* malamang ingay lang */
+  log('response timeout',{heard,model:MODELS[modelIx],ws:ws?.readyState});silentTurns=0;
+  handle='';restartSocket();
+  const p=bubble('coach','Walang sagot si Coach sa takdang oras (timeout). Nagkokonekta ulit. ');
+  if(said){const b=document.createElement('button');b.className='btn small';b.textContent='↻ Retry';b.onclick=()=>{if(on&&ready){p.parentElement.remove();sendText(said)}};p.parentElement.append(b)}}
+
+/* ---------- transcripts ---------- */
+function showUser(t){heard=true;lastActivity=Date.now();silentTurns=0;userText+=t;if(!userP){userP=bubble('me','');if(coachP)$('chat').insertBefore(userP.parentElement,coachP.parentElement)}userP.textContent=userText.trim();scrollChat();
+  if(crisis.test(userText)&&!calmed){calmed=true;const p=bubble('coach','Seryoso ako rito at mahalaga ka. Tumawag ngayon sa NCMH Crisis Hotline 1553, o sa 911 kung nasa panganib ka na. Sabihan mo rin ang isang taong pinagkakatiwalaan mo.');p.parentElement.style.border='1px solid var(--red)'}}
+function showCoach(t){if(!coachP)coachP=bubble('coach','',calmed?null:lensOf(userText));coachText+=t;coachP.textContent=coachText.trim();scrollChat()}
+function finishTurn(){if(userText.trim())lastSaid=userText.trim();if(userText.trim())history.push({role:'user',content:userText.trim()});if(coachText.trim())history.push({role:'assistant',content:coachText.trim()});
+  history=history.slice(-20);userP=coachP=null;userText=coachText=''}
+
+/* ---------- session ---------- */
+function system(){const past=history.slice(-10).map(m=>(m.role==='user'?'User: ':'Coach: ')+m.content).join('\n');
+  const tone=angry()?'Tone: angry strict mentor, as the user asked. Short sharp sentences, call out excuses, end with an order to act. '+(mura()?'The user is an adult who asked for swearing: use Tagalog curses (tangina, putang ina, putik) aimed at the excuses and bad decisions.':'No cursing.'):'Tone: firm, calm and kind.';
+  return MENTOR+`\nYou are one unified "Coach" (${gender()==='female'?'female':'male'} persona). Blend three lenses as the topic needs: discipline and habits, money, and mentor strategy. ${tone} Even when angry, never insult their worth, intelligence, body or family, never shame or threaten. If they sound exhausted, sad or in distress, drop all anger and cursing and be gentle.
+This is a live face-to-face voice call. Speak natural spoken Taglish. ${$('brisk').checked?'Be brisk: usually 1 or 2 short sentences, never more than 4.':'Keep it conversational, usually under 5 sentences.'} No lists, no markdown, no long speeches. One question at a time. If interrupted, do not repeat yourself; answer the new thing.
+Use record_money only when the user clearly states a new transaction and its amount; if unsure, ask first. You cannot change anything else in the app.
+If they mention self-harm or wanting to die, drop the persona, speak calmly, give NCMH Crisis Hotline 1553 and 911, and ask if they are safe right now.
+App data: ${context()}${past?'\nEarlier in this conversation:\n'+past:''}`}
+const TOOLS=[{functionDeclarations:[{name:'record_money',description:'Record one money transaction the user just reported.',parameters:{type:'OBJECT',properties:{type:{type:'STRING',enum:['income','expense','saving','debt']},amount:{type:'NUMBER',description:'Amount in Philippine pesos'},note:{type:'STRING'},wallet:{type:'STRING',enum:['Personal','Talk Live','ISBL']}},required:['type','amount','note']}}]}];
+function voiceName(){const list=PROFILES[gender()].voices.map(v=>v[0]),v=$('aiVoice').value;return list.includes(v)?v:list[0]}
+
+function connect(){
+  const id=++gen;ready=false;generating=dropping=false;unwatch();setState('connecting');clearTimeout(timers.open);
+  const model=MODELS[modelIx];let sock;
+  try{sock=new WebSocket(URL_BASE+encodeURIComponent(memKey))}catch(e){fail('Hindi mabuksan ang WebSocket: '+e.message,e);return}
+  ws=sock;sock.binaryType='arraybuffer';
+  timers.open=setTimeout(()=>{if(id===gen&&!ready){sock.close();closed({code:'TIMEOUT',reason:'walang setupComplete sa loob ng 10s'},false,id,model)}},10000);
+  sock.onopen=()=>{if(id!==gen)return;sock.send(JSON.stringify({setup:{model:'models/'+model,
+    generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voiceName()}}}},
+    systemInstruction:{parts:[{text:system()}]},tools:TOOLS,
+    realtimeInputConfig:{automaticActivityDetection:{startOfSpeechSensitivity:$('bargeLevel').value==='high'?'START_SENSITIVITY_HIGH':'START_SENSITIVITY_LOW',endOfSpeechSensitivity:'END_SENSITIVITY_HIGH',prefixPaddingMs:100,silenceDurationMs:500},activityHandling:'START_OF_ACTIVITY_INTERRUPTS'},
+    inputAudioTranscription:{},outputAudioTranscription:{},sessionResumption:handle?{handle}:{},contextWindowCompression:{slidingWindow:{}}}}))};
+  sock.onmessage=e=>{if(id!==gen)return;try{onServer(JSON.parse(typeof e.data==='string'?e.data:new TextDecoder().decode(e.data)),model)}catch(err){log('bad server message',{message:err.message})}};
+  sock.onerror=()=>log('socket error',{model});
+  sock.onclose=e=>closed(e,ready,id,model);
+}
+function closed(e,was,id,model){
+  if(id!==gen||!on)return;gen++;ready=false;clearTimeout(timers.open);unwatch();
+  const why='WS '+e.code+(e.reason?': '+String(e.reason).slice(0,160):'');
+  log('socket closed',{code:e.code,reason:e.reason,model,wasReady:was});
+  player?.port.postMessage({type:'clear'});playing=generating=dropping=false;finishTurn();
+  if(muted&&was){setState('muted');return}
+  setState('connecting');note('Naputol ('+why+'). Sinusubukan ulit...');
+  const final=/api.?key|permission|denied|quota|billing|unauthori|exhausted/i.test(e.reason||'');
+  if(!final){
+    if(was&&retries<3){retries++;timers.re=setTimeout(connect,500*retries);return}
+    if(handle){handle='';connect();return}
+    if(!was&&modelIx<MODELS.length-1){modelIx++;connect();return}
+  }
+  fail('Naputol ang Live ('+why+'). '+(final?'Tingnan ang API key at limit sa AI Studio.':e.code===1006||e.code==='TIMEOUT'?'Hindi maabot ang Gemini: tingnan ang internet, VPN o ad blocker.':'Tingnan ang API key, internet, o limit.'));
+}
+function onServer(m,model){
+  if(m.setupComplete){ready=true;retries=0;clearTimeout(timers.open);lastActivity=Date.now();note('Model: '+model+' · Boses: '+voiceName()+' · '+engine+'. Magsalita ka lang.');setState('listening');return}
+  if(m.error){log('server error',m.error);fail('Gemini error '+(m.error.code||'')+': '+String(m.error.message||'').slice(0,160));return}
+  if(m.sessionResumptionUpdate){const u=m.sessionResumptionUpdate;if(u.resumable&&u.newHandle)handle=u.newHandle}
+  if(m.goAway){timers.re=setTimeout(restartSocket,playing?1500:0)}
+  if(m.toolCall)m.toolCall.functionCalls.forEach(runTool);
+  const c=m.serverContent;if(!c)return;
+  if(c.modelTurn||c.outputTranscription){silentTurns=0;watch(15000)}
+  if(c.generationComplete||c.turnComplete||c.interrupted)unwatch();
+  if(c.inputTranscription?.text)showUser(c.inputTranscription.text);
+  if(c.interrupted){dropping=false;generating=false;if(playing||coachText)bargeIn();return}
+  if(!dropping){
+    for(const p of c.modelTurn?.parts||[])if(p.inlineData){generating=true;
+      const raw=Uint8Array.from(atob(p.inlineData.data),x=>x.charCodeAt(0)),i16=new Int16Array(raw.buffer,0,raw.length>>1),f=Float32Array.from(i16,v=>v/32768);
+      player?.port.postMessage({type:'push',data:f})}
+    if(c.outputTranscription?.text){generating=true;showCoach(c.outputTranscription.text)}
+  }
+  if(c.generationComplete){generating=false;dropping=false;player?.port.postMessage({type:'end'})}
+  if(c.turnComplete){generating=false;dropping=false;player?.port.postMessage({type:'end'});if(coachText)finishTurn();if(!playing&&(state==='speaking'||state==='thinking'&&!talkingUser))setState('listening')}
+}
+function runTool(f){
+  if(doneCalls.has(f.id))return;doneCalls.add(f.id);
+  const a=f.args||{},amt=Number(a.amount);let result;
+  if(f.name==='record_money'&&typeName[a.type]&&amt>0){const w=['Personal','Talk Live','ISBL'].includes(a.wallet)?a.wallet:'Personal',n=String(a.note||typeName[a.type]).slice(0,80);
+    addTx(a.type,amt,n,w);result=`Recorded ${typeName[a.type]} ${peso(amt)} (${n}, ${w}). Left this month: ${peso(monthMoney().left)}.`;
+    bubble('coach',`✅ Na-record: ${typeName[a.type]} ${peso(amt)}, ${n}, sa ${w}. Puwede mong burahin sa Kita at Gastos kung mali.`)}
+  else result='Not recorded: invalid type or amount.';
+  wsSend({toolResponse:{functionResponses:[{id:f.id,name:f.name,response:{result}}]}})
+}
+function restartSocket(){if(!on)return;gen++;ready=false;ws?.close();player?.port.postMessage({type:'clear'});playing=false;finishTurn();connect()}
+
+/* ---------- public ---------- */
+async function start(resume){
+  if(on)return;$('liveError').hidden=true;
+  const stopWhy=blocker();if(stopWhy){showError(stopWhy);return}
+  if(!memKey){$('keyBox').open=true;showError('Walang API key. I-paste muna ang libreng Gemini API key sa ibaba, tapos Retry.');$('gkey').focus();return}
+  let resumed;try{resumed=unlock()}catch(e){fail(micError(e),e);return}        /* unang-una: nasa loob pa ng tap */
+  cancelCurrent();stopTalk();try{rec?.abort()}catch(e){}$('handsFree').checked=false;
+  on=true;muted=false;retries=0;silentTurns=0;calmed=false;talkingUser=zeroed=heard=holding=false;preroll=[];quiet=0;releaseUntil=0;candidate=null;Object.assign(gate,new BargeGate());if(!resume){handle='';modelIx=0;lastSaid=''}
+  const my=++run;ui();setState('connecting');note('Humihingi ng mic... Tumahimik nang 1 segundo para masukat ang ingay.');
+  try{
+    const st=await getMic();if(my!==run){st.getTracks().forEach(t=>t.stop());return}mic=st;
+    await within(Promise.resolve(resumed).then(()=>ctx.resume()),4000,'ResumeTimeout');if(my!==run)return;
+    await makeNodes();if(my!==run)return;
+    wireMic();await output();if(my!==run)return;
+    devices=await deviceList().catch(()=>'');if(my!==run)return
+  }catch(e){if(my===run)fail(micError(e),e);return}
+  ctx.onstatechange=()=>{if(!on||!ctx||ctx.state==='running')return;ctx.resume().catch(()=>{});clearTimeout(timers.ctx);
+    timers.ctx=setTimeout(()=>{if(on&&ctx&&ctx.state!=='running')pause('Na-interrupt ang audio (tawag, alarm o ibang app).')},1500)};
+  keepAwake();navigator.permissions?.query({name:'microphone'}).then(q=>{q.onchange=()=>{if(on&&q.state==='denied')fail('Binawi ang mic permission. '+micError({name:'NotAllowedError'}))}}).catch(()=>{});
+  data.liveAuto=$('liveAuto').checked;persist();lastActivity=Date.now();connect();
+  timers.idle=setInterval(()=>{if(Date.now()-lastActivity>IDLE_MS)pause('5 minutong tahimik, kaya itinigil muna para tipid sa limit.')},15000)
+}
+function stop(msg){
+  const was=on;if(!was&&!msg){$('liveError').hidden=true;return}
+  on=false;ready=false;holding=false;$('holdBtn').classList.remove('holding');gen++;run++;['re','int','open','watch','dev','mute','ctx'].forEach(k=>clearTimeout(timers[k]));clearInterval(timers.idle);
+  ws?.close();ws=null;finishTurn();closeAudio();playing=generating=dropping=false;muted=false;$('micLevel').style.width='0%';$('liveError').hidden=true;ui();if(was)setState('off');note(msg||'')
+}
+function pause(why){if(!on)return;stop(why);showError(why+' Naka-pause ang Live.','▶️ Tap para Ituloy');paused=true}
+function toggleMute(){if(!on)return;muted=!muted;mic?.getAudioTracks().forEach(t=>t.enabled=!muted);
+  if(muted){holding=false;candidate=null;duck(false);unwatch();wsSend({realtimeInput:{audioStreamEnd:true}});talkingUser=zeroed=false;preroll=[];if(!playing)setState('muted')}
+  else{lastActivity=Date.now();ctx?.resume();if(!ws||ws.readyState>1){retries=0;connect()}else setState(playing?'speaking':'listening')}
+  ui()}
+function sendText(v){if(playing||generating)bargeIn();if(!ready){bubble('coach','Kumokonekta pa. Subukan ulit sa ilang segundo.');return}
+  userP=bubble('me',v);userText='';showUser(v);lastSaid=v;calmed=calmed||crisis.test(v);setState('thinking');watch(15000);wsSend({realtimeInput:{text:v}})}
+function reconfigure(){if(!on)return;handle='';clearTimeout(timers.re);restartSocket()}
+function ui(){document.body.classList.toggle('live-on',on);$('holdBtn').hidden=!(on&&$('holdMode').checked);$('liveStart').textContent=on?'⏹ Tapusin ang Live':'🎙️ Simulan ang Live Call';$('liveStart').classList.toggle('primary',!on);$('liveMute').hidden=!on;$('liveMute').textContent=muted?'🔊 Unmute':'🔇 Mute'}
+
+/* ---------- wiring ---------- */
+if(!artifact){
+  if(window.isSecureContext&&navigator.mediaDevices){$('micBtn').hidden=true;$('handsFreeWrap').hidden=true}
+  $('liveStart').onclick=()=>{paused=false;on?stop():start()};$('liveMute').onclick=toggleMute;
+  $('liveRetry').onclick=()=>{const r=paused;paused=false;start(r)};
+  $('rate').value=data.rate||1.1;$('rateVal').textContent=(+$('rate').value).toFixed(2)+'x';
+  $('rate').oninput=()=>{const r=+$('rate').value;$('rateVal').textContent=r.toFixed(2)+'x';data.rate=r;persist();player?.port.postMessage({type:'rate',rate:r})};
+  $('brisk').checked=data.brisk!==false;$('headphones').checked=!!data.headphones;$('liveAuto').checked=!!data.liveAuto;
+  if(touch){$('liveAuto').checked=false;$('liveAuto').parentElement.hidden=true}
+  $('bargeLevel').value=BARGE[data.bargeLevel]?data.bargeLevel:'balanced';$('holdMode').checked=!!data.holdMode;
+  $('bargeLevel').onchange=()=>{data.bargeLevel=$('bargeLevel').value;persist();dbg('sensitivity',{level:data.bargeLevel});reconfigure()};
+  $('holdMode').onchange=()=>{data.holdMode=$('holdMode').checked;persist();holdEnd();duck(false);candidate=null;ui()};
+  const hb=$('holdBtn');hb.onpointerdown=holdStart;hb.onpointerup=hb.onpointercancel=hb.onlostpointercapture=holdEnd;hb.oncontextmenu=e=>e.preventDefault();
+  hb.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)holdStart(e)};hb.onkeyup=e=>{if(e.key===' '||e.key==='Enter')holdEnd()};
+  $('dbgCopy').onclick=()=>navigator.clipboard?.writeText(dbgLines.join('\n')).then(()=>{$('dbgCopy').textContent='Nakopya'},()=>{$('dbgCopy').textContent='I-select at kopyahin'});
+  $('brisk').onchange=()=>{data.brisk=$('brisk').checked;persist();reconfigure()};
+  $('headphones').onchange=()=>{data.headphones=$('headphones').checked;persist()};
+  $('liveAuto').onchange=()=>{data.liveAuto=$('liveAuto').checked;persist()};
+  ['angryOn','muraOn','aiVoice','g-male','g-female','shareJournal'].forEach(i=>$(i).addEventListener('change',reconfigure));
+  $('saveLessons').addEventListener('click',reconfigure);$('dropKey').addEventListener('click',()=>stop());
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)pause('Lumipat ka ng app o tab.')});
+  addEventListener('pagehide',()=>stop());addEventListener('offline',()=>{if(on)fail('Nawala ang internet.')});
+  const w=blocker()||(inApp?'Nasa loob ka ng app browser (Messenger, TikTok, atbp.) na madalas humarang sa mic. Buksan ang link sa Chrome o Safari.':'');if(w){showError(w);note(w)}
+  $('copyLink').onclick=()=>{const done=()=>{$('copyLink').textContent='Nakopya ang link'},manual=()=>{$('liveErrorText').textContent='Kopyahin ito at buksan sa Chrome o Safari: '+location.href};navigator.clipboard?navigator.clipboard.writeText(location.href).then(done,manual):manual()};
+  const typable=e=>e.target.matches?.('textarea,input:not([type=checkbox]):not([type=radio]):not([type=range])');
+  let unpin;          /* antalahin ang pagbalik ng call bar para hindi gumalaw habang pinipindot ang Send */
+  document.addEventListener('focusin',e=>{if(typable(e)){clearTimeout(unpin);document.body.classList.add('typing')}});document.addEventListener('focusout',()=>{clearTimeout(unpin);unpin=setTimeout(()=>document.body.classList.remove('typing'),450)});
+}else{$('liveBox').querySelector('.live-controls').hidden=true;$('liveState').hidden=true;
+  note('Ang Live Call ay gumagana lang sa sarili mong naka-host na file (https) gamit ang Gemini key. Dito, text at dictation muna.')}
+
+/* auto-start: desktop lang, at kung pinayagan na dati ang mic. Sa phone, laging kailangan ng tap. */
+async function onPage(p){
+  if(p!=='coach'){paused=false;stop();return}
+  if(on||touch||artifact||!data.liveAuto||!memKey)return;
+  try{const q=await navigator.permissions.query({name:'microphone'});if(q.state==='granted'&&$('coach').classList.contains('active'))start()}catch(e){}}
+return{get on(){return on},get state(){return state},get engine(){return engine},start,stop,sendText,onPage}
+})();
+</script>
+</body></html>
